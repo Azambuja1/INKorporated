@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://bamoy8oavd7kf"]
+
+[ext_resource type="Texture2D" uid="uid://cyn66gmn0jyfi" path="res://assets/gun/MCGUN1.png" id="1_fux5x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pd0w2"]
+atlas = ExtResource("1_fux5x")
+region = Rect2(0, 0, 254, 140)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xojif"]
+atlas = ExtResource("1_fux5x")
+region = Rect2(0, 0, 254, 140)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p51l3"]
+atlas = ExtResource("1_fux5x")
+region = Rect2(254, 0, 254, 140)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wlq6k"]
+atlas = ExtResource("1_fux5x")
+region = Rect2(0, 140, 254, 140)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r0oyt"]
+atlas = ExtResource("1_fux5x")
+region = Rect2(254, 140, 254, 140)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pd0w2")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xojif")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p51l3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wlq6k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r0oyt")
+}],
+"loop": 1,
+"name": &"shoot",
+"speed": 5.0
+}]
+
+[node name="Pistol" type="Node3D" unique_id=1480172152]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1722499184]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1349414452]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_vertical = 4
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Control" unique_id=859690126]
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"shoot"

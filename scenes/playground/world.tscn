@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cfxyc7k8l8l8x"]
 
 [ext_resource type="PackedScene" uid="uid://cwu3wn8yv4vth" path="res://scenes/player/player.tscn" id="1_ftd6h"]
+[ext_resource type="PackedScene" uid="uid://7a55jmmbnvcr" path="res://scenes/enemy/enemy.tscn" id="2_e8anr"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ftd6h"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -26,12 +27,35 @@ shadow_enabled = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6961832, 0)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1719809471]
-transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, -0.027275264, -0.67731106, -0.061718702)
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 0.046195805, -0.7973367, -0.061718702)
 layers = 2
 use_collision = true
 collision_layer = 2
-size = Vector3(4.168396, 0.088256836, 3.842163)
+size = Vector3(4.152069, 0.1149292, 3.842163)
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1167232186]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.825104, 1.7299194, 0)
-size = Vector3(1, 3.6523438, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.17667, 3.973877, -0.64994717)
+use_collision = true
+collision_layer = 2
+size = Vector3(1, 9.037231, 35.86505)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=1027130228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.111122, 3.547912, -0.013949394)
+use_collision = true
+collision_layer = 2
+size = Vector3(1, 9.558319, 35.86505)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=614898783]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4147339, 3.9551544, -17.976189)
+use_collision = true
+collision_layer = 2
+size = Vector3(37.29138, 8.910309, 1.1992304)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=1808906605]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4147339, 4.0086746, 17.28913)
+use_collision = true
+collision_layer = 2
+size = Vector3(37.29138, 9.017349, 1.1992304)
+
+[node name="enemy" parent="." unique_id=710855031 instance=ExtResource("2_e8anr")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0.09813738, 3.0542421, 0.4238596)

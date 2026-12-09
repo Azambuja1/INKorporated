@@ -1,4 +1,6 @@
+class_name Player
 extends CharacterBody3D
+
 
 const MOUSE_SENS : float = 0.1 
 const MAX_SPEED : float = 5.0

@@ -5,7 +5,7 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
 
-[node name="Player" type="CharacterBody3D" unique_id=67556360]
+[node name="Player" type="CharacterBody3D" unique_id=67556360 groups=["Player"]]
 collision_mask = 3
 script = ExtResource("1_dovo2")
 

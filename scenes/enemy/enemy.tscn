@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://7a55jmmbnvcr"]
+
+[ext_resource type="Texture2D" uid="uid://by3xlhwgq0haw" path="res://assets/enemy/monstro.png" id="1_40wdo"]
+[ext_resource type="Script" uid="uid://bvtiegsipxhvc" path="res://scripts/enemy/state_machine.gd" id="1_a3pup"]
+[ext_resource type="Script" uid="uid://cuo5sjy6kttqh" path="res://scripts/enemy/enemy.gd" id="1_tjssy"]
+[ext_resource type="Script" uid="uid://b6vcuddjhgt8h" path="res://scripts/enemy/idle_state.gd" id="2_a3pup"]
+[ext_resource type="Script" uid="uid://b2ekyiandjypj" path="res://scripts/enemy/chase_state.gd" id="5_gl05p"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e8anr"]
+size = Vector3(10, 13, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yf5fn"]
+size = Vector3(30, 1, 30)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(36, 1, 36)
+
+[node name="enemy" type="CharacterBody3D" unique_id=710855031 groups=["Enemy"]]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_tjssy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1514773627]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -0.09603914, 0.38052335, 0.029235834)
+shape = SubResource("BoxShape3D_e8anr")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1692847446]
+texture = ExtResource("1_40wdo")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=160757316]
+
+[node name="StateMachine" type="Node3D" parent="." unique_id=483688087 node_paths=PackedStringArray("starting_state")]
+script = ExtResource("1_a3pup")
+starting_state = NodePath("Idle")
+
+[node name="Idle" type="Node3D" parent="StateMachine" unique_id=664769164 node_paths=PackedStringArray("chase_state")]
+script = ExtResource("2_a3pup")
+chase_state = NodePath("../Chase")
+
+[node name="ActiveSight" type="Area3D" parent="StateMachine/Idle" unique_id=2012345401]
+collision_layer = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StateMachine/Idle/ActiveSight" unique_id=709983922]
+shape = SubResource("BoxShape3D_yf5fn")
+
+[node name="Chase" type="Node3D" parent="StateMachine" unique_id=1641215125 node_paths=PackedStringArray("idle_state")]
+script = ExtResource("5_gl05p")
+idle_state = NodePath("../Idle")
+
+[node name="Sight" type="Area3D" parent="StateMachine/Chase" unique_id=1682494364]
+collision_layer = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StateMachine/Chase/Sight" unique_id=1710154156]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0)
+shape = SubResource("BoxShape3D_g4v7s")
+debug_color = Color(0.9366741, 1.8000901e-05, 0.62987775, 0.41960785)

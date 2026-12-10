@@ -55,7 +55,19 @@ func _physics_process(delta: float) -> void:
 	empurrar_moveis(vel_horizontal)
 
 
+# ==================================================
+# SISTEMA DE AUDIÇÃO
+# ==================================================
+
 func hear_camera_flash(flash_position: Vector3) -> void:
+	alertar_por_barulho(flash_position)
+
+
+func hear_gunshot(shoot_position: Vector3) -> void:
+	alertar_por_barulho(shoot_position)
+
+
+func alertar_por_barulho(source_position: Vector3) -> void:
 	if is_dead:
 		return
 
@@ -64,12 +76,12 @@ func hear_camera_flash(flash_position: Vector3) -> void:
 		global_position.z
 	)
 
-	var source_position := Vector2(
-		flash_position.x,
-		flash_position.z
+	var noise_position := Vector2(
+		source_position.x,
+		source_position.z
 	)
 
-	var distance: float = enemy_position.distance_to(source_position)
+	var distance: float = enemy_position.distance_to(noise_position)
 
 	if distance <= flash_hearing_range:
 		flash_alert_timer = flash_alert_duration
@@ -78,6 +90,10 @@ func hear_camera_flash(flash_position: Vector3) -> void:
 func is_flash_alert_active() -> bool:
 	return flash_alert_timer > 0.0
 
+
+# ==================================================
+# FÍSICA E EMPURRÃO DE OBJETOS
+# ==================================================
 
 func empurrar_moveis(vel_horizontal: Vector3) -> void:
 	for i: int in get_slide_collision_count():
@@ -111,6 +127,10 @@ func empurrar_moveis(vel_horizontal: Vector3) -> void:
 					colisao.get_position() - movel.global_position
 				)
 
+
+# ==================================================
+# MOVIMENTAÇÃO E IA
+# ==================================================
 
 func get_flank_target(player_pos: Vector3) -> Vector3:
 	var para_inimigo: Vector3 = global_position - player_pos
@@ -177,6 +197,10 @@ func look_at_target(target_pos: Vector3) -> void:
 	if not global_position.is_equal_approx(flat_target):
 		look_at(flat_target, Vector3.UP)
 
+
+# ==================================================
+# VIDA E MORTE
+# ==================================================
 
 func take_damage(dano: int = 1) -> void:
 	if is_dead:

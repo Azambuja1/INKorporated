@@ -1,4 +1,3 @@
-
 [gd_scene format=3 uid="uid://cwu3wn8yv4vth"]
 
 [ext_resource type="PackedScene" uid="uid://bamoy8oavd7kf" path="res://scenes/player/pistol.tscn" id="1_8afob"]

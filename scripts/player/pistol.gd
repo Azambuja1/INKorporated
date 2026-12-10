@@ -57,7 +57,7 @@ func shoot() -> void:
 
 	municao_atual = maxi(municao_atual - 1, 0)
 	_notificar_hud()
-
+	alertar_inimigos_por_disparo()
 	var acertou_alvo: bool = false
 
 	# 1. Prioriza inimigos dentro da área de mira.
@@ -219,3 +219,21 @@ func check_raycast(final_pos: Vector3) -> Dictionary:
 	query.exclude = excludes
 
 	return space_state.intersect_ray(query)
+
+
+func alertar_inimigos_por_disparo() -> void:
+	var player: Node3D = get_tree().get_first_node_in_group("player") as Node3D
+
+	if player == null:
+		player = get_parent() as Node3D
+
+	if player == null:
+		return
+
+	for node: Node in get_tree().get_nodes_in_group("Enemy"):
+		if not is_instance_valid(node):
+			continue
+
+		if node is Enemy:
+			var enemy: Enemy = node as Enemy
+			enemy.hear_gunshot(player.global_position)

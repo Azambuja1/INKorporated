@@ -6,9 +6,14 @@ var enemy: Enemy
 
 @export var idle_state: State
 @export var chase_state: State
+@export var attack_state : State
+
+var idle_anim : String = "idle"
+var chase_anim : String = "chase"
+var attack_anim : String = "attack"
 
 func enter() -> void: pass
 func exit() -> void: pass
-func process_physics(delta: float) -> State: return null
-func process_frame(delta: float) -> State: return null
-func process_input(event: InputEvent) -> State: return null
+func process_physics(_delta: float) -> State: return null
+func process_frame(_delta: float) -> State: return null
+func process_input(_event: InputEvent) -> State: return null

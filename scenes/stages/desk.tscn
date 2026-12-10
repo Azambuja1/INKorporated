@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://htpxkklgv0h0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0oobl"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_755m0"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(1.0035629, 0.6020973, 1.9890423)
+
+[node name="Desk" type="RigidBody3D" unique_id=16439634]
+collision_layer = 2
+collision_mask = 3
+mass = 8.0
+continuous_cd = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1281664671]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+collision_layer = 2
+size = Vector3(2, 0.25, 4)
+material = SubResource("StandardMaterial3D_0oobl")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=193428492]
+transform = Transform3D(0.49999982, -0.00043866714, -1.2624879e-05, 0.00043866667, 0.49999982, -2.0288988e-05, 1.2641366e-05, 2.0278718e-05, 0.5, 0.446, -0.311, 0.944)
+collision_layer = 2
+size = Vector3(0.2, 1, 0.2)
+material = SubResource("StandardMaterial3D_755m0")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=1938948109]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.452, -0.311, -0.948)
+collision_layer = 2
+size = Vector3(0.2, 1, 0.2)
+material = SubResource("StandardMaterial3D_755m0")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=1079058590]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.44934112, -0.31058678, -0.94974875)
+collision_layer = 2
+size = Vector3(0.2, 1, 0.2)
+material = SubResource("StandardMaterial3D_755m0")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=1826496484]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.449, -0.311, 0.9503322)
+collision_layer = 2
+size = Vector3(0.2, 1, 0.2)
+material = SubResource("StandardMaterial3D_755m0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=415953308]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0077552795, -0.23265564, -0.0008020401)
+shape = SubResource("BoxShape3D_g4v7s")

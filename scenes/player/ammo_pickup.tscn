@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c7ga0yuwj1gk3"]
+
+[ext_resource type="Script" uid="uid://dm0c4v216rrmo" path="res://scripts/items/ammo_pickup.gd" id="1_ntwhp"]
+[ext_resource type="Texture2D" uid="uid://bu866fekoed7n" path="res://assets/gun/ammo-box-pixel-art-32-260nw-2364482407.webp" id="2_261lr"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+
+[node name="AmmoPickup" type="Area3D" unique_id=1115000414]
+collision_layer = 8
+script = ExtResource("1_ntwhp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=724884323]
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=144512021]
+texture_filter = 0
+texture = ExtResource("2_261lr")

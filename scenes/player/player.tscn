@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bamoy8oavd7kf" path="res://scenes/player/pistol.tscn" id="1_8afob"]
 [ext_resource type="Script" uid="uid://emnns3ohmbdt" path="res://scripts/player/player.gd" id="1_dovo2"]
+[ext_resource type="Script" path="res://scripts/player/photo_camera.gd" id="2_photo"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
 
@@ -17,3 +18,6 @@ shape = SubResource("CapsuleShape3D_g4v7s")
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=1245441393]
 
 [node name="Pistol" parent="." unique_id=1480172152 instance=ExtResource("1_8afob")]
+
+[node name="PhotoCamera" type="Node" parent="."]
+script = ExtResource("2_photo")

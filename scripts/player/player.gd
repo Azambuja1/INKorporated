@@ -1,32 +1,36 @@
 extends CharacterBody3D
 
-const MOUSE_SENS : float = 0.1 
-const MAX_SPEED : float = 5.0
-const DEACCEL : float = 55.0
+const MOUSE_SENS: float = 0.1
+const MAX_SPEED: float = 5.0
+const DEACCEL: float = 55.0
+const MAX_LOOK_ANGLE: float = 85.0
 
-var cur_speed : float = 0
+@onready var head: Node3D = $Head
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	
-func _input(event) -> void:
-	if event is InputEventMouseMotion:
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		rotation_degrees.y -= event.relative.x * MOUSE_SENS
-	
+		head.rotation_degrees.x = clampf(
+			head.rotation_degrees.x - event.relative.y * MOUSE_SENS,
+			-MAX_LOOK_ANGLE,
+			MAX_LOOK_ANGLE
+		)
+
 func _physics_process(delta: float) -> void:
-	print(velocity)
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-	var input_direction : Vector2 = Input.get_vector("A", "D", "S", "W")
-	var move_direction : Vector3 = (transform.basis * Vector3(input_direction.x, 0, -1 * input_direction.y)).normalized()
-	
-	if move_direction:
+
+	var input_direction: Vector2 = Input.get_vector("A", "D", "S", "W")
+	var move_direction: Vector3 = (transform.basis * Vector3(input_direction.x, 0.0, -input_direction.y)).normalized()
+
+	if move_direction.length_squared() > 0.0:
 		velocity.x = MAX_SPEED * move_direction.x
 		velocity.z = MAX_SPEED * move_direction.z
 	else:
-		cur_speed = 0
-		velocity.x = move_toward(velocity.x, cur_speed, DEACCEL * delta)
-		velocity.z = move_toward(velocity.z, cur_speed, DEACCEL * delta)
-		
+		velocity.x = move_toward(velocity.x, 0.0, DEACCEL * delta)
+		velocity.z = move_toward(velocity.z, 0.0, DEACCEL * delta)
+
 	move_and_slide()
-		

@@ -1,3 +1,5 @@
+
+class_name Player
 extends CharacterBody3D
 
 const MOUSE_SENS: float = 0.1
@@ -7,8 +9,11 @@ const MAX_LOOK_ANGLE: float = 85.0
 
 @onready var head: Node3D = $Head
 
+
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	add_to_group("player")
+
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
@@ -18,6 +23,7 @@ func _input(event: InputEvent) -> void:
 			-MAX_LOOK_ANGLE,
 			MAX_LOOK_ANGLE
 		)
+
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():

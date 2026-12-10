@@ -1,3 +1,4 @@
+
 [gd_scene format=3 uid="uid://cwu3wn8yv4vth"]
 
 [ext_resource type="PackedScene" uid="uid://bamoy8oavd7kf" path="res://scenes/player/pistol.tscn" id="1_8afob"]
@@ -5,6 +6,8 @@
 [ext_resource type="Script" uid="uid://03y6171gk18" path="res://scripts/player/photo_camera.gd" id="2_photo"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dovo2"]
 
 [node name="Player" type="CharacterBody3D" unique_id=67556360 groups=["Player"]]
 collision_mask = 3
@@ -22,3 +25,9 @@ shape = SubResource("CapsuleShape3D_g4v7s")
 [node name="PhotoCamera" type="Node" parent="." unique_id=1008132186]
 script = ExtResource("2_photo")
 camera_sprite_height_multiplier = 1.8
+
+[node name="Hurtbox" type="Area3D" parent="." unique_id=1729930839]
+collision_mask = 5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox" unique_id=242469718]
+shape = SubResource("BoxShape3D_dovo2")

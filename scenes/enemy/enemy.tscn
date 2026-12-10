@@ -4,39 +4,175 @@
 [ext_resource type="Script" uid="uid://bvtiegsipxhvc" path="res://scripts/enemy/state_machine.gd" id="1_a3pup"]
 [ext_resource type="Script" uid="uid://cuo5sjy6kttqh" path="res://scripts/enemy/enemy.gd" id="1_tjssy"]
 [ext_resource type="Script" uid="uid://b6vcuddjhgt8h" path="res://scripts/enemy/idle_state.gd" id="2_a3pup"]
+[ext_resource type="Texture2D" uid="uid://dbxiikbm4u8yx" path="res://assets/enemy/monstro_atacando.png" id="2_nbhyu"]
 [ext_resource type="Script" uid="uid://b2ekyiandjypj" path="res://scripts/enemy/chase_state.gd" id="5_gl05p"]
+[ext_resource type="Script" uid="uid://bgxatbb8yh1c2" path="res://scripts/enemy/attack_state.gd" id="6_cwlon"]
+[ext_resource type="Script" uid="uid://ce1kvyi7xxn06" path="res://scripts/enemy/hitbox.gd" id="8_13gj6"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_e8anr"]
 size = Vector3(10, 13, 1)
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_nbhyu")
+}],
+"loop": 1,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_40wdo")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_nbhyu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite3D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_4efjx"]
+resource_name = "attack"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"attack"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite3D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("StateMachine/Attack/Hitbox")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"apply_hit"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_13gj6"]
+resource_name = "idle"
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite3D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4efjx"]
+_data = {
+&"RESET": SubResource("Animation_nbhyu"),
+&"attack": SubResource("Animation_4efjx"),
+&"idle": SubResource("Animation_13gj6")
+}
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_yf5fn"]
-size = Vector3(30, 1, 30)
+size = Vector3(40, 1, 40)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
-size = Vector3(36, 1, 36)
+size = Vector3(50, 1, 50)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_57qmd"]
+size = Vector3(8, 5, 8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d0u6y"]
+size = Vector3(10, 15, 10)
 
 [node name="enemy" type="CharacterBody3D" unique_id=710855031 groups=["Enemy"]]
 transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
 collision_layer = 4
 collision_mask = 3
 script = ExtResource("1_tjssy")
+raio_separacao = 5.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1514773627]
 transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -0.09603914, 0.38052335, 0.029235834)
 shape = SubResource("BoxShape3D_e8anr")
 
-[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1692847446]
-texture = ExtResource("1_40wdo")
+[node name="Sprite3D" type="AnimatedSprite3D" parent="." unique_id=1540336309]
+billboard = 2
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"idle"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=160757316]
+libraries/ = SubResource("AnimationLibrary_4efjx")
 
 [node name="StateMachine" type="Node3D" parent="." unique_id=483688087 node_paths=PackedStringArray("starting_state")]
 script = ExtResource("1_a3pup")
 starting_state = NodePath("Idle")
 
-[node name="Idle" type="Node3D" parent="StateMachine" unique_id=664769164 node_paths=PackedStringArray("chase_state")]
+[node name="Idle" type="Node3D" parent="StateMachine" unique_id=664769164 node_paths=PackedStringArray("chase_state", "attack_state")]
 script = ExtResource("2_a3pup")
 chase_state = NodePath("../Chase")
+attack_state = NodePath("../Attack")
 
 [node name="ActiveSight" type="Area3D" parent="StateMachine/Idle" unique_id=2012345401]
 collision_layer = 0
@@ -44,9 +180,10 @@ collision_layer = 0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StateMachine/Idle/ActiveSight" unique_id=709983922]
 shape = SubResource("BoxShape3D_yf5fn")
 
-[node name="Chase" type="Node3D" parent="StateMachine" unique_id=1641215125 node_paths=PackedStringArray("idle_state")]
+[node name="Chase" type="Node3D" parent="StateMachine" unique_id=1641215125 node_paths=PackedStringArray("idle_state", "attack_state")]
 script = ExtResource("5_gl05p")
 idle_state = NodePath("../Idle")
+attack_state = NodePath("../Attack")
 
 [node name="Sight" type="Area3D" parent="StateMachine/Chase" unique_id=1682494364]
 collision_layer = 0
@@ -55,3 +192,23 @@ collision_layer = 0
 transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0)
 shape = SubResource("BoxShape3D_g4v7s")
 debug_color = Color(0.9366741, 1.8000901e-05, 0.62987775, 0.41960785)
+
+[node name="AttackSight" type="Area3D" parent="StateMachine/Chase" unique_id=953988596]
+collision_layer = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StateMachine/Chase/AttackSight" unique_id=1460758842]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0)
+shape = SubResource("BoxShape3D_57qmd")
+
+[node name="Attack" type="Node3D" parent="StateMachine" unique_id=1059730674 node_paths=PackedStringArray("idle_state", "chase_state")]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+script = ExtResource("6_cwlon")
+idle_state = NodePath("../Idle")
+chase_state = NodePath("../Chase")
+
+[node name="Hitbox" type="Area3D" parent="StateMachine/Attack" unique_id=1660246279]
+collision_layer = 4
+script = ExtResource("8_13gj6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StateMachine/Attack/Hitbox" unique_id=837763162]
+shape = SubResource("BoxShape3D_d0u6y")

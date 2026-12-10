@@ -3,6 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://cwu3wn8yv4vth" path="res://scenes/player/player.tscn" id="1_ftd6h"]
 [ext_resource type="PackedScene" path="res://scenes/entities/photo_target_test.tscn" id="2_test_target"]
 [ext_resource type="PackedScene" uid="uid://7a55jmmbnvcr" path="res://scenes/enemy/enemy.tscn" id="2_e8anr"]
+[ext_resource type="PackedScene" uid="uid://htpxkklgv0h0" path="res://scenes/stages/desk.tscn" id="3_gysc7"]
+[ext_resource type="PackedScene" uid="uid://cwiqulset4qfc" path="res://scenes/stages/chair.tscn" id="4_d5uwx"]
+[ext_resource type="PackedScene" uid="uid://c7ga0yuwj1gk3" path="res://scenes/player/ammo_pickup.tscn" id="5_d5uwx"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ftd6h"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -25,7 +28,7 @@ transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545
 shadow_enabled = true
 
 [node name="Player" parent="." unique_id=67556360 instance=ExtResource("1_ftd6h")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6961832, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6961832, 11.9141245)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1719809471]
 transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 0.046195805, -0.7973367, -0.061718702)
@@ -67,3 +70,33 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.696, -5)
 
 [node name="enemy" parent="." unique_id=710855031 instance=ExtResource("2_e8anr")]
 transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0.09813738, 3.0542421, 0.4238596)
+
+[node name="enemy2" parent="." unique_id=296834002 instance=ExtResource("2_e8anr")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0.09813738, 3.0542421, 0.4238596)
+
+[node name="enemy3" parent="." unique_id=1904713356 instance=ExtResource("2_e8anr")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0.09813738, 3.0542421, 0.4238596)
+
+[node name="Desk" parent="." unique_id=16439634 instance=ExtResource("3_gysc7")]
+
+[node name="Chair" parent="." unique_id=1050941385 instance=ExtResource("4_d5uwx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16352344, 0, -1.4185735)
+
+[node name="Chair2" parent="." unique_id=1237033103 instance=ExtResource("4_d5uwx")]
+transform = Transform3D(-0.99345887, 0, -0.11419072, 0, 1, 0, 0.11419072, 0, -0.99345887, 0.16352344, 0, 1.4119123)
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=1360923653]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 4.187626, 0, 0)
+shadow_enabled = true
+
+[node name="Desk2" parent="." unique_id=1392667786 instance=ExtResource("3_gysc7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.187626, 0, 0)
+
+[node name="Chair3" parent="." unique_id=956805103 instance=ExtResource("4_d5uwx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3511496, 0, -1.4185735)
+
+[node name="Chair4" parent="." unique_id=1945113504 instance=ExtResource("4_d5uwx")]
+transform = Transform3D(-0.99345887, 0, -0.11419072, 0, 1, 0, 0.11419072, 0, -0.99345887, 4.3511496, 0, 1.4119123)
+
+[node name="AmmoPickup" parent="." unique_id=1115000414 instance=ExtResource("5_d5uwx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.349968, 0, 12.179432)

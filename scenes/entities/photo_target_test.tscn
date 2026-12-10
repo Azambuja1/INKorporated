@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dmpu3keybnjma"]
 
-[ext_resource type="Script" path="res://scripts/entities/photo_target.gd" id="1_target"]
+[ext_resource type="Script" uid="uid://c21xxqj8oq07o" path="res://scripts/entities/photo_target.gd" id="1_target"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_target"]
 radius = 0.45
@@ -10,15 +10,14 @@ height = 1.8
 radius = 0.45
 height = 1.8
 
-[node name="PhotoTargetTest" type="CharacterBody3D"]
+[node name="PhotoTargetTest" type="CharacterBody3D" unique_id=1848643112]
 script = ExtResource("1_target")
 nome_exibicao = "Alvo de Teste"
-is_real_person = false
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-position = Vector3(0, 0.9, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1649184903]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("CapsuleShape3D_target")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-position = Vector3(0, 0.9, 0)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1562749479]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 mesh = SubResource("CapsuleMesh_target")

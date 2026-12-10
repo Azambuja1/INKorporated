@@ -13,5 +13,7 @@ script = ExtResource("1_ntwhp")
 shape = SubResource("BoxShape3D_g4v7s")
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=144512021]
+shaded = true
+alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("2_261lr")

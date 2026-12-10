@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bamoy8oavd7kf" path="res://scenes/player/pistol.tscn" id="1_8afob"]
 [ext_resource type="Script" uid="uid://emnns3ohmbdt" path="res://scripts/player/player.gd" id="1_dovo2"]
+[ext_resource type="Script" uid="uid://dub3b7mc1frgp" path="res://scripts/player/omni_light_3d.gd" id="3_gmlin"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
 
@@ -25,3 +26,13 @@ collision_mask = 5
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox" unique_id=242469718]
 shape = SubResource("BoxShape3D_dovo2")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1960437639]
+light_color = Color(1, 0.92156863, 0.7607843, 1)
+light_energy = 2.0
+shadow_enabled = true
+distance_fade_enabled = true
+omni_range = 30.0
+omni_attenuation = 2.0
+script = ExtResource("3_gmlin")
+energia_base = 2.0

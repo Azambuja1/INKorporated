@@ -1,6 +1,6 @@
 extends Node3D
 
-signal ammo_changed(atual: int, maxima: int)
+signal ammo_changed(no_pente: int, na_reserva: int)
 
 @onready var animation: AnimationPlayer = $AnimationPlayer
 @onready var hit_box: Area3D = $Hit
@@ -8,34 +8,49 @@ signal ammo_changed(atual: int, maxima: int)
 # Marque no Inspector as layers de: Paredes/Cenário + Hurtbox/Corpo dos inimigos + Móveis (RigidBody3D)
 @export_flags_3d_physics var ray_mask: int = 1
 
-@export_group("Munição")
-@export var municao_maxima: int = 8
+@export_group("Munição e Recarga")
+@export var capacidade_pente: int = 8
+@export var municao_reserva_maxima: int = 40
+@export var tempo_recarga: float = 0.8
 
 @export_group("Combate e Física")
 @export var forca_tiro: float = 18.0
 @export var impulso_vertical: float = 0.25
 @export var alcance_tiro: float = 30.0
 
-var municao_atual: int = 0
+var municao_no_pente: int = 0
+var municao_reserva: int = 0
 var is_shooting: bool = false
+var is_reloading: bool = false
 
 func _ready() -> void:
-	municao_atual = municao_maxima
-	# Aguarda um frame para garantir que o CanvasLayer já entrou na árvore da cena
+	municao_no_pente = capacidade_pente
+	municao_reserva = municao_reserva_maxima
 	call_deferred("_notificar_hud")
 
 func _physics_process(_delta: float) -> void:
-	if Input.is_action_just_pressed("shoot") and not is_shooting:
-		if municao_atual > 0:
+	if is_shooting or is_reloading:
+		return
+
+	if Input.is_action_just_pressed("reload") and municao_no_pente < capacidade_pente and municao_reserva > 0:
+		reload()
+		return
+
+	if Input.is_action_just_pressed("shoot"):
+		if municao_no_pente > 0:
 			shoot()
+		elif municao_reserva > 0:
+			reload()
 		else:
 			print("Sem munição!")
-	elif not is_shooting and animation.current_animation != "idle":
+		return
+
+	if animation.current_animation != "idle":
 		animation.play("idle")
 
 func shoot() -> void:
 	is_shooting = true
-	municao_atual = maxi(municao_atual - 1, 0)
+	municao_no_pente = maxi(municao_no_pente - 1, 0)
 	_notificar_hud()
 
 	var acertou_alvo: bool = false
@@ -98,19 +113,40 @@ func shoot() -> void:
 	await animation.animation_finished
 	is_shooting = false
 
+func reload() -> void:
+	if is_reloading or municao_no_pente >= capacidade_pente or municao_reserva <= 0:
+		return
+
+	is_reloading = true
+
+	if animation.has_animation("reload"):
+		animation.play("reload")
+		await animation.animation_finished
+	else:
+		await get_tree().create_timer(tempo_recarga).timeout
+
+	var balas_necessarias: int = capacidade_pente - municao_no_pente
+	var balas_carregadas: int = mini(balas_necessarias, municao_reserva)
+
+	municao_no_pente += balas_carregadas
+	municao_reserva -= balas_carregadas
+
+	_notificar_hud()
+	is_reloading = false
+
 func adicionar_municao(quantidade: int) -> bool:
-	if municao_atual >= municao_maxima:
+	if municao_reserva >= municao_reserva_maxima:
 		return false
 
-	municao_atual = mini(municao_atual + quantidade, municao_maxima)
+	municao_reserva = mini(municao_reserva + quantidade, municao_reserva_maxima)
 	_notificar_hud()
 	return true
 
 func _notificar_hud() -> void:
-	ammo_changed.emit(municao_atual, municao_maxima)
+	ammo_changed.emit(municao_no_pente, municao_reserva)
 	var hud_node: Node = get_tree().get_first_node_in_group("HUD")
 	if hud_node != null and hud_node.has_method("atualizar_municao"):
-		hud_node.call("atualizar_municao", municao_atual, municao_maxima)
+		hud_node.call("atualizar_municao", municao_no_pente, municao_reserva)
 
 func obter_inimigo(obj: Object) -> Node:
 	if obj == null or not (obj is Node):

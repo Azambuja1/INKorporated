@@ -12,13 +12,17 @@ var dir_timer: float = 0.0
 
 
 func enter() -> void:
+	enemy.tocar_animacao(idle_anim, true)
 	move_dir = get_randomized_dir()
 	dir_timer = IDLE_DIR_TIME
+	enemy.atualizar_espelhamento_sprite(move_dir)
 
 
 func exit() -> void:
 	enemy.velocity.x = 0.0
 	enemy.velocity.z = 0.0
+	if enemy.sprite != null:
+		enemy.sprite.flip_h = false
 
 
 func process_physics(delta: float) -> State:
@@ -44,17 +48,13 @@ func process_physics(delta: float) -> State:
 
 	enemy.velocity.x = move_dir.x * IDLE_SPEED
 	enemy.velocity.z = move_dir.z * IDLE_SPEED
+	enemy.atualizar_espelhamento_sprite(move_dir)
 
 	return null
 
 
 func get_randomized_dir() -> Vector3:
-	var dir := Vector3(
-		randf_range(-1.0, 1.0),
-		0.0,
-		randf_range(-1.0, 1.0)
-	)
-
+	var dir: Vector3 = Vector3(randf_range(-1.0, 1.0), 0.0, randf_range(-1.0, 1.0))
 	if dir.is_zero_approx():
 		return Vector3.FORWARD
 

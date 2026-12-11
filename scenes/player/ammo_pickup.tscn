@@ -2,16 +2,24 @@
 
 [ext_resource type="Script" uid="uid://dm0c4v216rrmo" path="res://scripts/items/ammo_pickup.gd" id="1_ntwhp"]
 [ext_resource type="Texture2D" uid="uid://bu866fekoed7n" path="res://assets/gun/ammo-box-pixel-art-32-260nw-2364482407.webp" id="2_261lr"]
+[ext_resource type="AudioStream" uid="uid://b8sbc4y6qvx7j" path="res://assets/gun/arma-cargar.mp3" id="3_261lr"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 
-[node name="AmmoPickup" type="Area3D" unique_id=1115000414]
+[node name="AmmoPickup" type="Area3D" unique_id=1115000414 node_paths=PackedStringArray("som_coleta")]
 collision_layer = 8
 script = ExtResource("1_ntwhp")
+som_coleta = NodePath("SomColeta")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=724884323]
 shape = SubResource("BoxShape3D_g4v7s")
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=144512021]
+alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("2_261lr")
+
+[node name="SomColeta" type="AudioStreamPlayer" parent="." unique_id=166475190]
+stream = ExtResource("3_261lr")
+volume_db = -6.0
+bus = &"Realismo"

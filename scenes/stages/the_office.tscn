@@ -4,6 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://htpxkklgv0h0" path="res://scenes/stages/desk.tscn" id="2_mifm3"]
 [ext_resource type="PackedScene" uid="uid://cwiqulset4qfc" path="res://scenes/stages/chair.tscn" id="3_0oobl"]
 [ext_resource type="PackedScene" uid="uid://7a55jmmbnvcr" path="res://scenes/enemy/enemy.tscn" id="4_0oobl"]
+[ext_resource type="Shader" uid="uid://bcfpxei6xa0fn" path="res://scenes/stages/the_office.gdshader" id="5_755m0"]
+[ext_resource type="AudioStream" uid="uid://dhoc73tyy2hky" path="res://assets/world/fase2.mp3" id="6_vqq4x"]
+[ext_resource type="Script" uid="uid://cd0prxkb31ptt" path="res://scripts/world/musica_fundo.gd" id="7_mxpuq"]
+[ext_resource type="PackedScene" uid="uid://c7ga0yuwj1gk3" path="res://scenes/player/ammo_pickup.tscn" id="8_g52yc"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8h471"]
 sky_top_color = Color(1, 1, 1, 1)
@@ -15,11 +19,30 @@ energy_multiplier = 3.0
 sky_material = SubResource("ProceduralSkyMaterial_8h471")
 
 [sub_resource type="Environment" id="Environment_746je"]
-background_mode = 2
+background_mode = 1
+background_energy_multiplier = 0.0
 sky = SubResource("Sky_mifm3")
-ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 2.0
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0, 0, 0, 1)
+fog_density = 1.0
+fog_sky_affect = 0.0
+fog_depth_end = 30.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qll12"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0oobl"]
+shader = ExtResource("5_755m0")
+shader_parameter/cor_clara = Color(0.95, 0.88, 0.72, 1)
+shader_parameter/cor_escura = Color(0.03, 0.02, 0.01, 1)
+shader_parameter/contraste = 1.45
+shader_parameter/niveis_posterizacao = 8.0
+shader_parameter/fps_filme = 12.0
+shader_parameter/intensidade_grao = 0.12
+shader_parameter/intensidade_riscos = 0.25
+shader_parameter/intensidade_flicker = 0.06
+shader_parameter/forca_vinheta = 1.6
 
 [node name="TheOffice" type="Node3D" unique_id=313195210]
 
@@ -27,7 +50,7 @@ ambient_light_color = Color(1, 1, 1, 1)
 environment = SubResource("Environment_746je")
 
 [node name="Player" parent="." unique_id=67556360 instance=ExtResource("1_8h471")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.047059, 70.58281)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6042714, 1.047059, 75.37538)
 
 [node name="build" type="Node3D" parent="." unique_id=607714959]
 
@@ -614,12 +637,75 @@ size = Vector3(5.7313232, 0.2, 30.842285)
 material = SubResource("StandardMaterial3D_qll12")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="build" unique_id=398305954]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.059570313, 3.4926035, 76.671326)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.056671, 3.4926035, 76.671326)
 gi_mode = 2
 use_collision = true
 collision_layer = 2
 collision_mask = 3
-size = Vector3(20.135, 7.014793, 0.2)
+size = Vector3(9.513701, 7.014793, 0.2)
+material = SubResource("StandardMaterial3D_qll12")
+
+[node name="CSGBox3D25" type="CSGBox3D" parent="build" unique_id=1251394164]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.004289627, 4.507972, 76.67724)
+gi_mode = 2
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(3.7465284, 1.4211177, 0.2)
+material = SubResource("StandardMaterial3D_qll12")
+
+[node name="CSGBox3D26" type="CSGBox3D" parent="build" unique_id=1247729062]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.004289627, -0.014508143, 77.884384)
+gi_mode = 2
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(3.7465284, 2.0610228, 0.2)
+material = SubResource("StandardMaterial3D_qll12")
+
+[node name="CSGBox3D27" type="CSGBox3D" parent="build" unique_id=2056073102]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.004289627, 3.8435903, 77.88927)
+gi_mode = 2
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(3.7465284, 2.0707884, 0.2)
+material = SubResource("StandardMaterial3D_qll12")
+
+[node name="CSGBox3D28" type="CSGBox3D" parent="build" unique_id=1123476739]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 1.4178467, 2.0689442, 77.754196)
+gi_mode = 2
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(0.21627474, 2.0126312, 3.749292)
+material = SubResource("StandardMaterial3D_qll12")
+
+[node name="CSGBox3D29" type="CSGBox3D" parent="build" unique_id=1509520925]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -1.2954853, 2.0689442, 77.73473)
+gi_mode = 2
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(0.14024186, 2.0126312, 3.749292)
+material = SubResource("StandardMaterial3D_qll12")
+
+[node name="CSGBox3D30" type="CSGBox3D" parent="build" unique_id=598754428]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.057811677, 2.0689442, 78.40775)
+gi_mode = 2
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(2.9255502, 0.17513883, 3.749292)
+material = SubResource("StandardMaterial3D_qll12")
+
+[node name="CSGBox3D24" type="CSGBox3D" parent="build" unique_id=1254341106]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0678725, 3.4926035, 76.671326)
+gi_mode = 2
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(9.513701, 7.014793, 0.2)
 material = SubResource("StandardMaterial3D_qll12")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="build" unique_id=499990554]
@@ -795,10 +881,22 @@ collision_mask = 3
 size = Vector3(5.4757395, 2.611493, 0.192)
 
 [node name="Chair" parent="build" unique_id=551617828 instance=ExtResource("3_0oobl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2353597, 67.3944)
+transform = Transform3D(0.030317783, 0, -0.9995403, 0, 1, 0, 0.9995403, 0, 0.030317783, -2.86253, 0.75542057, 64.492966)
+
+[node name="Chair2" parent="build" unique_id=644959853 instance=ExtResource("3_0oobl")]
+transform = Transform3D(-0.0017280243, 0, 0.9999985, 0, 1, 0, -0.9999985, 0, -0.0017280243, -4.781556, 0.75542057, 64.492966)
 
 [node name="Desk" parent="build" unique_id=1518634 instance=ExtResource("2_mifm3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6844754, 62.744095)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9069588, 0.8996663, 64.068665)
+
+[node name="Chair3" parent="build" unique_id=1536048940 instance=ExtResource("3_0oobl")]
+transform = Transform3D(0.030317783, 0, -0.9995403, 0, 1, 0, 0.9995403, 0, 0.030317783, 5.6011467, 0.75542057, 64.492966)
+
+[node name="Chair4" parent="build" unique_id=490465778 instance=ExtResource("3_0oobl")]
+transform = Transform3D(-0.0017280243, 0, 0.9999985, 0, 1, 0, -0.9999985, 0, -0.0017280243, 3.6821203, 0.75542057, 64.492966)
+
+[node name="Desk2" parent="build" unique_id=808378426 instance=ExtResource("2_mifm3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.556718, 0.8996663, 64.068665)
 
 [node name="enemies" type="Node3D" parent="." unique_id=1465790253]
 
@@ -828,3 +926,26 @@ transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 3.5753026, 0)
 
 [node name="enemy9" parent="enemies" unique_id=1664994670 instance=ExtResource("4_0oobl")]
 transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 3.5753026, 0)
+
+[node name="FiltroTerror" type="CanvasLayer" parent="." unique_id=1482454922]
+
+[node name="ColorRect" type="ColorRect" parent="FiltroTerror" unique_id=2084536503]
+material = SubResource("ShaderMaterial_0oobl")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MusicaFundo" type="AudioStreamPlayer" parent="." unique_id=1867304556]
+stream = ExtResource("6_vqq4x")
+volume_db = -16.0
+pitch_scale = 0.65
+autoplay = true
+bus = &"Musica"
+parameters/looping = true
+script = ExtResource("7_mxpuq")
+
+[node name="AmmoPickup" parent="." unique_id=1115000414 instance=ExtResource("8_g52yc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.528, 1.5, 0)

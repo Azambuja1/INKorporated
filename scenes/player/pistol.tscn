@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://cyn66gmn0jyfi" path="res://assets/gun/MCGUN1.png" id="1_fux5x"]
 [ext_resource type="Script" uid="uid://bieijtfqxv3tm" path="res://scripts/player/pistol.gd" id="1_pd0w2"]
 [ext_resource type="Script" uid="uid://b0sswgh6tovqq" path="res://scripts/player/hud.gd" id="3_xojif"]
+[ext_resource type="AudioStream" uid="uid://c3h4av6afplgs" path="res://assets/gun/som_tiro.mp3" id="4_p51l3"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pd0w2"]
 atlas = ExtResource("1_fux5x")
@@ -57,7 +58,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("CanvasLayer/Control/AnimatedSprite2D:animation")
+tracks/0/path = NodePath("Arma/Control/AnimatedSprite2D:animation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -69,7 +70,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("CanvasLayer/Control/AnimatedSprite2D:frame")
+tracks/1/path = NodePath("Arma/Control/AnimatedSprite2D:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -81,7 +82,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("CanvasLayer/Control/AnimatedSprite2D:position")
+tracks/2/path = NodePath("Arma/Control/AnimatedSprite2D:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -99,7 +100,7 @@ step = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("CanvasLayer/Control/AnimatedSprite2D:animation")
+tracks/0/path = NodePath("Arma/Control/AnimatedSprite2D:animation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -111,7 +112,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("CanvasLayer/Control/AnimatedSprite2D:frame")
+tracks/1/path = NodePath("Arma/Control/AnimatedSprite2D:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -128,7 +129,7 @@ step = 0.0625
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("CanvasLayer/Control/AnimatedSprite2D:animation")
+tracks/0/path = NodePath("Arma/Control/AnimatedSprite2D:animation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -140,7 +141,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("CanvasLayer/Control/AnimatedSprite2D:frame")
+tracks/1/path = NodePath("Arma/Control/AnimatedSprite2D:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -152,7 +153,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("CanvasLayer/Control/AnimatedSprite2D:position")
+tracks/2/path = NodePath("Arma/Control/AnimatedSprite2D:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -172,13 +173,21 @@ _data = {
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 size = Vector3(1.0764892, 3.6245117, 30)
 
-[node name="Pistol" type="Node3D" unique_id=1480172152]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xojif"]
+bg_color = Color(0.03137255, 0.019607844, 0.011764706, 1)
+border_color = Color(0.9490196, 0.8784314, 0.72156864, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p51l3"]
+bg_color = Color(0.9490196, 0.8784314, 0.72156864, 1)
+
+[node name="Pistol" type="Node3D" unique_id=1480172152 node_paths=PackedStringArray("som_tiro")]
 script = ExtResource("1_pd0w2")
 ray_mask = 6
+som_tiro = NodePath("SomTiro")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1722499184]
+[node name="Arma" type="CanvasLayer" parent="." unique_id=1722499184]
 
-[node name="Control" type="Control" parent="CanvasLayer" unique_id=1349414452]
+[node name="Control" type="Control" parent="Arma" unique_id=1349414452]
 layout_mode = 3
 anchors_preset = 7
 anchor_left = 0.5
@@ -192,7 +201,7 @@ grow_horizontal = 2
 grow_vertical = 0
 size_flags_vertical = 4
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Control" unique_id=859690126]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Arma/Control" unique_id=859690126]
 position = Vector2(-5, -31)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 animation = &"idle"
@@ -209,8 +218,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.014546007, 1.1939845, -15.5
 shape = SubResource("BoxShape3D_g4v7s")
 debug_color = Color(0.9929151, 0, 0.25183216, 0.41960785)
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=414721615]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=414721615 node_paths=PackedStringArray("ammo_label", "stamina_bar")]
+layer = 2
 script = ExtResource("3_xojif")
+ammo_label = NodePath("MarginContainer/AmmoLabel")
+stamina_bar = NodePath("MarginContainer2/StaminaBar")
+estilo_cruz = false
 
 [node name="MarginContainer" type="MarginContainer" parent="HUD" unique_id=718253217]
 anchors_preset = 3
@@ -227,7 +240,31 @@ theme_override_constants/margin_bottom = 24
 
 [node name="AmmoLabel" type="Label" parent="HUD/MarginContainer" unique_id=26275745]
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 40
 text = " 08/ 08"
+
+[node name="MarginContainer2" type="MarginContainer" parent="HUD" unique_id=2013849128]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 40.0
+grow_vertical = 0
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="StaminaBar" type="ProgressBar" parent="HUD/MarginContainer2" unique_id=510966373]
+custom_minimum_size = Vector2(220, 18)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_xojif")
+theme_override_styles/fill = SubResource("StyleBoxFlat_p51l3")
+value = 100.0
+show_percentage = false
+
+[node name="SomTiro" type="AudioStreamPlayer" parent="." unique_id=636640561]
+stream = ExtResource("4_p51l3")
+volume_db = -16.0
+max_polyphony = 3
+bus = &"Realismo"

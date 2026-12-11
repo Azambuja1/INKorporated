@@ -5,6 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://cwiqulset4qfc" path="res://scenes/stages/chair.tscn" id="3_0oobl"]
 [ext_resource type="PackedScene" uid="uid://7a55jmmbnvcr" path="res://scenes/enemy/enemy.tscn" id="4_0oobl"]
 [ext_resource type="Shader" uid="uid://bcfpxei6xa0fn" path="res://scenes/stages/the_office.gdshader" id="5_755m0"]
+[ext_resource type="AudioStream" uid="uid://dhoc73tyy2hky" path="res://assets/world/fase2.mp3" id="6_vqq4x"]
+[ext_resource type="Script" uid="uid://cd0prxkb31ptt" path="res://scripts/world/musica_fundo.gd" id="7_mxpuq"]
+[ext_resource type="PackedScene" uid="uid://c7ga0yuwj1gk3" path="res://scenes/player/ammo_pickup.tscn" id="8_g52yc"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8h471"]
 sky_top_color = Color(1, 1, 1, 1)
@@ -19,7 +22,7 @@ sky_material = SubResource("ProceduralSkyMaterial_8h471")
 background_mode = 1
 background_energy_multiplier = 0.0
 sky = SubResource("Sky_mifm3")
-ambient_light_energy = 0.1
+ambient_light_energy = 2.0
 fog_enabled = true
 fog_mode = 1
 fog_light_color = Color(0, 0, 0, 1)
@@ -934,3 +937,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="MusicaFundo" type="AudioStreamPlayer" parent="." unique_id=1867304556]
+stream = ExtResource("6_vqq4x")
+volume_db = -16.0
+pitch_scale = 0.65
+autoplay = true
+bus = &"Musica"
+parameters/looping = true
+script = ExtResource("7_mxpuq")
+
+[node name="AmmoPickup" parent="." unique_id=1115000414 instance=ExtResource("8_g52yc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.528, 1.5, 0)

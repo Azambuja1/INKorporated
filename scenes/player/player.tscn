@@ -3,14 +3,21 @@
 [ext_resource type="PackedScene" uid="uid://bamoy8oavd7kf" path="res://scenes/player/pistol.tscn" id="1_8afob"]
 [ext_resource type="Script" uid="uid://emnns3ohmbdt" path="res://scripts/player/player.gd" id="1_dovo2"]
 [ext_resource type="Script" uid="uid://dub3b7mc1frgp" path="res://scripts/player/omni_light_3d.gd" id="3_gmlin"]
+[ext_resource type="AudioStream" uid="uid://rj5f12yrionu" path="res://assets/player/som_passos.mp3" id="4_lvxji"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dovo2"]
 
-[node name="Player" type="CharacterBody3D" unique_id=67556360 groups=["Player"]]
+[node name="Player" type="CharacterBody3D" unique_id=67556360 node_paths=PackedStringArray("camera", "som_passos") groups=["Player"]]
 collision_mask = 3
 script = ExtResource("1_dovo2")
+gasto_estamina_por_seg = 30.0
+regen_estamina_por_seg = 15.0
+atraso_regen = 2.0
+camera = NodePath("Head/Camera3D")
+som_passos = NodePath("SomPassos")
+amplitude_vertical = 0.1
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=212767886]
 shape = SubResource("CapsuleShape3D_g4v7s")
@@ -19,7 +26,17 @@ shape = SubResource("CapsuleShape3D_g4v7s")
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=1245441393]
 
-[node name="Pistol" parent="." unique_id=1480172152 instance=ExtResource("1_8afob")]
+[node name="Pistol" parent="Head/Camera3D" unique_id=1480172152 instance=ExtResource("1_8afob")]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Head/Camera3D" unique_id=1960437639]
+light_color = Color(1, 0.92156863, 0.7607843, 1)
+light_energy = 5.0
+shadow_enabled = true
+distance_fade_enabled = true
+omni_range = 30.0
+omni_attenuation = 2.0
+script = ExtResource("3_gmlin")
+energia_base = 5.0
 
 [node name="Hurtbox" type="Area3D" parent="." unique_id=1729930839]
 collision_mask = 5
@@ -27,12 +44,7 @@ collision_mask = 5
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox" unique_id=242469718]
 shape = SubResource("BoxShape3D_dovo2")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1960437639]
-light_color = Color(1, 0.92156863, 0.7607843, 1)
-light_energy = 2.0
-shadow_enabled = true
-distance_fade_enabled = true
-omni_range = 30.0
-omni_attenuation = 2.0
-script = ExtResource("3_gmlin")
-energia_base = 2.0
+[node name="SomPassos" type="AudioStreamPlayer" parent="." unique_id=1065732101]
+stream = ExtResource("4_lvxji")
+volume_db = -12.0
+bus = &"Realismo"

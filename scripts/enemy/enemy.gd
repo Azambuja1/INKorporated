@@ -10,8 +10,16 @@ extends CharacterBody3D
 @export var raio_separacao: float = 2.2
 @export var abertura_flanco: float = 3.5
 @export var vida: int = 3
+@export var dano_ataque: int = 1
+@export var dano_por_contato: bool = true
+
+@export_group("Animação e Efeitos")
+@export var inverter_espelhamento: bool = false
+@export var cor_dano: Color = Color(1.0, 0.2, 0.2)
+@export var particulas_tinta: Node3D
 
 var is_dead: bool = false
+var dano_tween: Tween = null
 
 # Ângulo único por inimigo para virem de direções diferentes
 var flank_angle: float = 0.0
@@ -19,6 +27,17 @@ var flank_angle: float = 0.0
 func _ready() -> void:
 	add_to_group("Enemy")
 	flank_angle = fmod(float(get_instance_id()) * 2.399963, 2.4) - 1.2
+
+	if particulas_tinta == null:
+		for filho: Node in find_children("*", "Node3D", true, false):
+			if filho is CPUParticles3D or filho is GPUParticles3D:
+				particulas_tinta = filho as Node3D
+				break
+
+	if particulas_tinta != null:
+		particulas_tinta.set("one_shot", true)
+		particulas_tinta.set("emitting", false)
+
 	state_machine.init(self)
 
 func _process(delta: float) -> void:
@@ -34,10 +53,53 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	empurrar_moveis(vel_horizontal)
 
+func tocar_animacao(nome_animacao: String, desincronizar: bool = false) -> void:
+	if animation != null and animation.has_animation(nome_animacao):
+		if animation.current_animation != nome_animacao:
+			animation.play(nome_animacao)
+			if desincronizar and animation.current_animation_length > 0.0:
+				animation.seek(randf_range(0.0, animation.current_animation_length), true)
+	elif sprite != null and sprite.sprite_frames != null and sprite.sprite_frames.has_animation(nome_animacao):
+		var anim_name: StringName = StringName(nome_animacao)
+		if sprite.animation != anim_name or not sprite.is_playing():
+			sprite.play(anim_name)
+			if desincronizar:
+				var total_frames: int = sprite.sprite_frames.get_frame_count(anim_name)
+				if total_frames > 1:
+					sprite.frame = randi_range(0, total_frames - 1)
+
+func atualizar_espelhamento_sprite(direcao_movimento: Vector3) -> void:
+	if sprite == null:
+		return
+
+	var dir_plana: Vector3 = Vector3(direcao_movimento.x, 0.0, direcao_movimento.z)
+	if dir_plana.length_squared() < 0.001:
+		return
+
+	var cam: Camera3D = get_viewport().get_camera_3d()
+	var direita_camera: Vector3 = cam.global_basis.x if cam != null else Vector3.RIGHT
+	direita_camera.y = 0.0
+
+	if direita_camera.length_squared() < 0.001:
+		return
+
+	direita_camera = direita_camera.normalized()
+	var projecao_lateral: float = dir_plana.normalized().dot(direita_camera)
+
+	if projecao_lateral > 0.15:
+		sprite.flip_h = not inverter_espelhamento
+	elif projecao_lateral < -0.15:
+		sprite.flip_h = inverter_espelhamento
+
 func empurrar_moveis(vel_horizontal: Vector3) -> void:
 	for i: int in get_slide_collision_count():
 		var colisao: KinematicCollision3D = get_slide_collision(i)
 		var objeto: Object = colisao.get_collider()
+
+		if dano_por_contato and not is_dead and objeto is Player:
+			var jogador: Player = objeto as Player
+			jogador.do_damage(dano_ataque)
+			continue
 
 		if objeto is RigidBody3D:
 			if colisao.get_normal().y > 0.7:
@@ -94,37 +156,72 @@ func look_at_target(target_pos: Vector3) -> void:
 	var flat_target: Vector3 = Vector3(target_pos.x, global_position.y, target_pos.z)
 	if not global_position.is_equal_approx(flat_target):
 		look_at(flat_target, Vector3.UP)
-		
+
 func take_damage(dano: int = 1) -> void:
 	if is_dead:
 		return
 
 	vida -= dano
 	piscar_dano()
+	emitir_tinta()
 
 	if vida <= 0:
 		die()
+func emitir_tinta() -> void:
+	if particulas_tinta == null:
+		return
+
+	var cena_atual: Node = get_tree().current_scene
+	if cena_atual == null:
+		particulas_tinta.call("restart")
+		particulas_tinta.set("emitting", true)
+		return
+
+	var espirro: Node3D = particulas_tinta.duplicate() as Node3D
+	if espirro == null:
+		return
+
+	cena_atual.add_child(espirro)
+	espirro.global_position = particulas_tinta.global_position
+	espirro.set("one_shot", true)
+	espirro.call("restart")
+	espirro.set("emitting", true)
+
+	if espirro.has_signal("finished"):
+		espirro.finished.connect(espirro.queue_free)
+	else:
+		var tempo_vida: float = float(espirro.get("lifetime"))
+		get_tree().create_timer(tempo_vida + 0.1).timeout.connect(espirro.queue_free)
 
 func piscar_dano() -> void:
 	if sprite == null:
 		return
-	sprite.modulate = Color(1.0, 0.25, 0.25)
-	await get_tree().create_timer(0.1).timeout
-	if is_instance_valid(sprite) and not is_dead:
-		sprite.modulate = Color.WHITE
 
+	if dano_tween != null and dano_tween.is_running():
+		dano_tween.kill()
+
+	sprite.modulate = cor_dano
+	dano_tween = create_tween()
+	dano_tween.tween_interval(0.12)
+	dano_tween.tween_callback(func() -> void:
+		if is_instance_valid(sprite) and not is_dead:
+			sprite.modulate = Color.WHITE
+	)
 func die() -> void:
 	if is_dead:
 		return
 	is_dead = true
 
-	
 	collision_layer = 0
 	collision_mask = 0
 	set_physics_process(false)
+	set_process(false)
 
 	if animation != null and animation.has_animation("death"):
 		animation.play("death")
 		await animation.animation_finished
+	elif sprite != null and sprite.sprite_frames != null and sprite.sprite_frames.has_animation(&"death"):
+		sprite.play(&"death")
+		await sprite.animation_finished
 
 	queue_free()

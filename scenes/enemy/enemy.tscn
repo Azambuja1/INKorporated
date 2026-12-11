@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://7a55jmmbnvcr"]
 
-[ext_resource type="Texture2D" uid="uid://by3xlhwgq0haw" path="res://assets/enemy/monstro.png" id="1_40wdo"]
 [ext_resource type="Script" uid="uid://bvtiegsipxhvc" path="res://scripts/enemy/state_machine.gd" id="1_a3pup"]
 [ext_resource type="Script" uid="uid://cuo5sjy6kttqh" path="res://scripts/enemy/enemy.gd" id="1_tjssy"]
+[ext_resource type="Texture2D" uid="uid://ctx5vkfar2oo7" path="res://assets/enemy/monster_attacking.png" id="2_13gj6"]
 [ext_resource type="Script" uid="uid://b6vcuddjhgt8h" path="res://scripts/enemy/idle_state.gd" id="2_a3pup"]
-[ext_resource type="Texture2D" uid="uid://dbxiikbm4u8yx" path="res://assets/enemy/monstro_atacando.png" id="2_nbhyu"]
+[ext_resource type="Texture2D" uid="uid://udg2puqunh66" path="res://assets/enemy/monster_idle.png" id="3_4efjx"]
 [ext_resource type="Script" uid="uid://b2ekyiandjypj" path="res://scripts/enemy/chase_state.gd" id="5_gl05p"]
 [ext_resource type="Script" uid="uid://bgxatbb8yh1c2" path="res://scripts/enemy/attack_state.gd" id="6_cwlon"]
 [ext_resource type="Script" uid="uid://ce1kvyi7xxn06" path="res://scripts/enemy/hitbox.gd" id="8_13gj6"]
@@ -12,11 +12,82 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_e8anr"]
 size = Vector3(10, 13, 1)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_hvxgb"]
+atlas = ExtResource("2_13gj6")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_peoo5"]
+atlas = ExtResource("2_13gj6")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2f3il"]
+atlas = ExtResource("2_13gj6")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dtxhd"]
+atlas = ExtResource("2_13gj6")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_so3kp"]
+atlas = ExtResource("2_13gj6")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5woo5"]
+atlas = ExtResource("2_13gj6")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pb0yv"]
+atlas = ExtResource("3_4efjx")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_prup0"]
+atlas = ExtResource("3_4efjx")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dxjon"]
+atlas = ExtResource("3_4efjx")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f5q6l"]
+atlas = ExtResource("3_4efjx")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ed2q"]
+atlas = ExtResource("3_4efjx")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wk82e"]
+atlas = ExtResource("3_4efjx")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bsmli"]
+atlas = ExtResource("3_4efjx")
+region = Rect2(256, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cicna"]
+atlas = ExtResource("3_4efjx")
+region = Rect2(384, 128, 128, 128)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_nbhyu")
+"texture": SubResource("AtlasTexture_hvxgb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_peoo5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2f3il")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dtxhd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_so3kp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5woo5")
 }],
 "loop": 1,
 "name": &"attack",
@@ -24,7 +95,28 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_40wdo")
+"texture": SubResource("AtlasTexture_pb0yv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_prup0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dxjon")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f5q6l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ed2q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wk82e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bsmli")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cicna")
 }],
 "loop": 1,
 "name": &"idle",
@@ -60,6 +152,8 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_4efjx"]
 resource_name = "attack"
+length = 1.2
+step = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -79,10 +173,10 @@ tracks/1/path = NodePath("Sprite3D:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.19999999, 0.39999998, 0.6, 0.79999995, 0.99999994),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [0]
+"values": [0, 1, 2, 3, 4, 5]
 }
 tracks/2/type = "method"
 tracks/2/imported = false
@@ -91,7 +185,7 @@ tracks/2/path = NodePath("StateMachine/Attack/Hitbox")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0.2),
+"times": PackedFloat32Array(0.1),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [],
@@ -101,6 +195,8 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_13gj6"]
 resource_name = "idle"
+length = 1.5999999999999999
+loop_mode = 1
 step = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -121,10 +217,10 @@ tracks/1/path = NodePath("Sprite3D:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0.001, 0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [0]
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_4efjx"]
@@ -146,21 +242,34 @@ size = Vector3(8, 5, 8)
 [sub_resource type="BoxShape3D" id="BoxShape3D_d0u6y"]
 size = Vector3(10, 15, 10)
 
-[node name="enemy" type="CharacterBody3D" unique_id=710855031 groups=["Enemy"]]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4efjx"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_13gj6"]
+material = SubResource("StandardMaterial3D_4efjx")
+radius = 0.2
+height = 0.4
+radial_segments = 8
+rings = 4
+
+[node name="enemy" type="CharacterBody3D" unique_id=710855031 node_paths=PackedStringArray("particulas_tinta") groups=["Enemy"]]
 transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
 collision_layer = 4
 collision_mask = 3
 script = ExtResource("1_tjssy")
 raio_separacao = 5.0
+particulas_tinta = NodePath("ParticulasTinta")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1514773627]
 transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -0.09603914, 0.38052335, 0.029235834)
 shape = SubResource("BoxShape3D_e8anr")
 
 [node name="Sprite3D" type="AnimatedSprite3D" parent="." unique_id=1540336309]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
 billboard = 2
 shaded = true
 alpha_cut = 1
+texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 animation = &"idle"
 
@@ -214,3 +323,17 @@ script = ExtResource("8_13gj6")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StateMachine/Attack/Hitbox" unique_id=837763162]
 shape = SubResource("BoxShape3D_d0u6y")
+
+[node name="ParticulasTinta" type="CPUParticles3D" parent="." unique_id=1282776931]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, -2.9822366, 0)
+emitting = false
+amount = 16
+lifetime = 5.0
+one_shot = true
+explosiveness = 0.95
+mesh = SubResource("SphereMesh_13gj6")
+direction = Vector3(1, 1, 1)
+spread = 180.0
+gravity = Vector3(0, -14, 0)
+initial_velocity_min = 10.0
+initial_velocity_max = 20.0

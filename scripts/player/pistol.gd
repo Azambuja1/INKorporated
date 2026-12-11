@@ -7,7 +7,6 @@ signal ammo_changed(no_pente: int, na_reserva: int)
 @onready var sprite: AnimatedSprite2D = $Arma/Control/AnimatedSprite2D
 @onready var hit_box: Area3D = $Hit
 
-# Configuração do Raycast
 @export_flags_3d_physics var ray_mask: int = 1
 
 @export_group("Munição e Recarga")
@@ -19,6 +18,7 @@ signal ammo_changed(no_pente: int, na_reserva: int)
 @export var forca_tiro: float = 18.0
 @export var impulso_vertical: float = 0.25
 @export var alcance_tiro: float = 30.0
+@export var cena_marca_tinta: PackedScene
 
 @export_group("Áudio")
 @export var som_tiro: AudioStreamPlayer
@@ -30,6 +30,7 @@ var municao_reserva: int = 0
 var camera_mode_active: bool = false
 var is_shooting: bool = false
 var is_reloading: bool = false
+var is_pulling: bool = false
 
 
 func _ready() -> void:
@@ -39,22 +40,22 @@ func _ready() -> void:
 	animation.play("idle")
 	sprite.visible = true
 
-	# Procura automaticamente o AudioStreamPlayer caso não tenha sido
-	# atribuído pelo Inspector.
 	if som_tiro == null:
 		for filho: Node in find_children("*", "AudioStreamPlayer", true, false):
 			som_tiro = filho as AudioStreamPlayer
 			break
 
 	call_deferred("_notificar_hud")
+	tocar_pull_inicial()
 
 
 func _physics_process(_delta: float) -> void:
-	# Não permite atirar enquanto a câmera fotográfica estiver ativa.
+	# Impede ações enquanto a câmera fotográfica estiver ativa.
 	if camera_mode_active:
 		return
 
-	if is_shooting or is_reloading:
+	# Impede ações durante animações.
+	if is_shooting or is_reloading or is_pulling:
 		return
 
 	# Recarregamento manual.
@@ -85,12 +86,32 @@ func set_camera_mode(active: bool) -> void:
 	sprite.visible = not active
 
 
+func tocar_pull_inicial() -> void:
+	if not animation.has_animation("pull"):
+		return
+
+	is_pulling = true
+	animation.play("pull")
+	await animation.animation_finished
+
+	if not is_inside_tree():
+		return
+
+	is_pulling = false
+
+	if not camera_mode_active and not is_shooting and not is_reloading:
+		animation.play("idle")
+
+
 # ==================================================
 # SISTEMA DE DISPARO
 # ==================================================
 
 func shoot() -> void:
-	if is_shooting or is_reloading or municao_no_pente <= 0:
+	if is_shooting or is_reloading or is_pulling:
+		return
+
+	if camera_mode_active or municao_no_pente <= 0:
 		return
 
 	is_shooting = true
@@ -98,19 +119,14 @@ func shoot() -> void:
 	municao_no_pente = maxi(municao_no_pente - 1, 0)
 	_notificar_hud()
 
-	# Toca o som do disparo.
 	tocar_som_tiro()
-
-	# Alerta os inimigos próximos.
 	alertar_inimigos_por_disparo()
 
-	# Feedback visual da mira.
 	var hud_node: Node = get_tree().get_first_node_in_group("HUD")
 
 	if hud_node != null and hud_node.has_method("pulsar_mira"):
 		hud_node.call("pulsar_mira")
 
-	# Obtém a câmera para disparar exatamente pelo centro do retículo.
 	var cam: Camera3D = get_viewport().get_camera_3d()
 
 	var origem_tiro: Vector3 = (
@@ -137,16 +153,36 @@ func shoot() -> void:
 	)
 
 	var collider_frente: Object = res_frente.get("collider") as Object
+
 	var inimigo_frente: Node = obter_inimigo(collider_frente)
 	var alvo_foto_frente: PhotoTarget = obter_photo_target(collider_frente)
+	var destrutivel_frente: Node = obter_destrutivel(collider_frente)
 
 	if inimigo_frente != null:
+		if res_frente.has("position") and inimigo_frente.has_method("adicionar_marca_tinta"):
+			inimigo_frente.call(
+				"adicionar_marca_tinta",
+				res_frente["position"] as Vector3,
+				cena_marca_tinta
+			)
+
 		eliminar_inimigo(inimigo_frente)
 		acertou_alvo = true
 
 	elif alvo_foto_frente != null:
 		# Entidade fotografável (civil ou inimigo disfarçado).
 		alvo_foto_frente.take_damage(1)
+		acertou_alvo = true
+
+	elif destrutivel_frente != null:
+		if res_frente.has("position") and res_frente.has("normal"):
+			criar_marca_cenario(
+				res_frente["position"] as Vector3,
+				res_frente["normal"] as Vector3,
+				collider_frente
+			)
+
+		destrutivel_frente.call("take_damage", 1)
 		acertou_alvo = true
 
 	elif collider_frente is RigidBody3D:
@@ -158,8 +194,22 @@ func shoot() -> void:
 			else movel_frente.global_position
 		)
 
+		if res_frente.has("normal"):
+			criar_marca_cenario(
+				ponto_frente,
+				res_frente["normal"] as Vector3,
+				movel_frente
+			)
+
 		empurrar_movel(movel_frente, ponto_frente)
 		acertou_alvo = true
+
+	elif collider_frente != null and res_frente.has("position") and res_frente.has("normal"):
+		criar_marca_cenario(
+			res_frente["position"] as Vector3,
+			res_frente["normal"] as Vector3,
+			collider_frente
+		)
 
 	# --------------------------------------------------
 	# 2. ASSISTÊNCIA DE MIRA PARA INIMIGOS PRÓXIMOS
@@ -187,6 +237,13 @@ func shoot() -> void:
 			var collider: Object = res.get("collider") as Object
 
 			if obter_inimigo(collider) == inimigo_alvo:
+				if res.has("position") and inimigo_alvo.has_method("adicionar_marca_tinta"):
+					inimigo_alvo.call(
+						"adicionar_marca_tinta",
+						res["position"] as Vector3,
+						cena_marca_tinta
+					)
+
 				eliminar_inimigo(inimigo_alvo)
 				acertou_alvo = true
 				break
@@ -199,6 +256,13 @@ func shoot() -> void:
 					if res.has("position")
 					else movel.global_position
 				)
+
+				if res.has("normal"):
+					criar_marca_cenario(
+						ponto,
+						res["normal"] as Vector3,
+						movel
+					)
 
 				empurrar_movel(movel, ponto)
 				acertou_alvo = true
@@ -232,6 +296,13 @@ func shoot() -> void:
 						else movel_area.global_position
 					)
 
+					if res_movel.has("normal"):
+						criar_marca_cenario(
+							ponto_area,
+							res_movel["normal"] as Vector3,
+							movel_area
+						)
+
 					empurrar_movel(movel_area, ponto_area)
 					break
 
@@ -243,7 +314,60 @@ func shoot() -> void:
 		animation.play("shoot")
 		await animation.animation_finished
 
+	if not is_inside_tree():
+		return
+
 	is_shooting = false
+
+
+# ==================================================
+# MARCAS DE TINTA NO CENÁRIO
+# ==================================================
+
+func criar_marca_cenario(ponto: Vector3, normal: Vector3, alvo: Object) -> void:
+	if cena_marca_tinta == null or normal.length_squared() < 0.001:
+		return
+
+	var marca: Node3D = cena_marca_tinta.instantiate() as Node3D
+
+	if marca == null:
+		return
+
+	var normal_dir: Vector3 = normal.normalized()
+
+	var pai: Node = (
+		alvo as Node
+		if alvo is RigidBody3D
+		else get_tree().current_scene
+	)
+
+	if pai == null:
+		marca.queue_free()
+		return
+
+	pai.add_child(marca)
+
+	marca.global_position = ponto + normal_dir * randf_range(0.012, 0.022)
+
+	var up_ref: Vector3 = (
+		Vector3.FORWARD
+		if absf(normal_dir.dot(Vector3.UP)) > 0.99
+		else Vector3.UP
+	)
+
+	marca.look_at(
+		marca.global_position + normal_dir,
+		up_ref,
+		true
+	)
+
+	marca.rotate_object_local(
+		Vector3.BACK,
+		randf_range(0.0, TAU)
+	)
+
+	if marca.has_method("registrar_no_cenario"):
+		marca.call("registrar_no_cenario")
 
 
 # ==================================================
@@ -289,7 +413,7 @@ func alertar_inimigos_por_disparo() -> void:
 # ==================================================
 
 func reload() -> void:
-	if is_reloading or is_shooting:
+	if is_reloading or is_shooting or is_pulling or camera_mode_active:
 		return
 
 	if municao_no_pente >= capacidade_pente or municao_reserva <= 0:
@@ -297,13 +421,12 @@ func reload() -> void:
 
 	is_reloading = true
 
-	if animation.has_animation("reload"):
-		animation.play("reload")
+	if animation.has_animation("pull"):
+		animation.play("pull")
 		await animation.animation_finished
 	else:
 		await get_tree().create_timer(tempo_recarga).timeout
 
-	# Verifica se o nó ainda existe.
 	if not is_inside_tree():
 		return
 
@@ -328,7 +451,7 @@ func reload() -> void:
 
 
 func adicionar_municao(quantidade: int) -> bool:
-	if municao_reserva >= municao_reserva_maxima:
+	if municao_reserva >= municao_reserva_maxima or quantidade <= 0:
 		return false
 
 	municao_reserva = mini(
@@ -390,6 +513,10 @@ func obter_inimigo(obj: Object) -> Node:
 	return null
 
 
+# ==================================================
+# IDENTIFICAÇÃO DE ENTIDADES FOTOGRAFÁVEIS
+# ==================================================
+
 func obter_photo_target(obj: Object) -> PhotoTarget:
 	if obj == null or not (obj is Node):
 		return null
@@ -399,6 +526,34 @@ func obter_photo_target(obj: Object) -> PhotoTarget:
 	while atual != null:
 		if atual is PhotoTarget:
 			return atual as PhotoTarget
+
+		atual = atual.get_parent()
+
+	return null
+
+
+# ==================================================
+# IDENTIFICAÇÃO DE OBJETOS DESTRUTÍVEIS
+# ==================================================
+
+func obter_destrutivel(obj: Object) -> Node:
+	if obj == null or not (obj is Node):
+		return null
+
+	var node: Node = obj as Node
+
+	if node.has_method("take_damage") and not (node is Player):
+		return node
+
+	if node.owner != null:
+		if node.owner.has_method("take_damage") and not (node.owner is Player):
+			return node.owner
+
+	var atual: Node = node.get_parent()
+
+	while atual != null:
+		if atual.has_method("take_damage") and not (atual is Player):
+			return atual
 
 		atual = atual.get_parent()
 

@@ -1,12 +1,13 @@
 [gd_scene format=3 uid="uid://c7ga0yuwj1gk3"]
 
 [ext_resource type="Script" uid="uid://dm0c4v216rrmo" path="res://scripts/items/ammo_pickup.gd" id="1_ntwhp"]
-[ext_resource type="Texture2D" uid="uid://bu866fekoed7n" path="res://assets/gun/ammo-box-pixel-art-32-260nw-2364482407.webp" id="2_261lr"]
+[ext_resource type="Texture2D" uid="uid://bmbtv7pjgo7u2" path="res://assets/gun/item_recarga.png" id="2_261lr"]
 [ext_resource type="AudioStream" uid="uid://b8sbc4y6qvx7j" path="res://assets/gun/arma-cargar.mp3" id="3_261lr"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 
 [node name="AmmoPickup" type="Area3D" unique_id=1115000414 node_paths=PackedStringArray("som_coleta")]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
 collision_layer = 8
 script = ExtResource("1_ntwhp")
 som_coleta = NodePath("SomColeta")

@@ -19,13 +19,17 @@ extends CharacterBody3D
 
 @export_group("Animação e Efeitos")
 @export var inverter_espelhamento: bool = false
+@export var inverter_cores: bool = true
 @export var cor_dano: Color = Color(1.0, 0.2, 0.2)
 @export var particulas_tinta: Node3D
+@export var escala_marca_tinta: float = 1.0
 
 var is_dead: bool = false
 var dano_tween: Tween = null
+var shader_material: ShaderMaterial = null
+var _ultima_textura_shader: Texture2D = null
 
-# Ângulo único por inimigo para virem de direções diferentes
+var marcas_container: Node3D = null
 var flank_angle: float = 0.0
 var flash_alert_timer: float = 0.0
 
@@ -45,11 +49,27 @@ func _ready() -> void:
 		particulas_tinta.set("one_shot", true)
 		particulas_tinta.set("emitting", false)
 
+	if sprite != null and sprite.material_override is ShaderMaterial:
+		shader_material = sprite.material_override.duplicate() as ShaderMaterial
+		sprite.material_override = shader_material
+		shader_material.set_shader_parameter("inverter", 1.0 if inverter_cores else 0.0)
+		sprite.frame_changed.connect(_atualizar_textura_shader)
+		sprite.animation_changed.connect(_atualizar_textura_shader)
+		_atualizar_textura_shader()
+
+	marcas_container = Node3D.new()
+	marcas_container.name = "MarcasTinta"
+	add_child(marcas_container)
+	if sprite != null:
+		marcas_container.position = sprite.position
+
 	state_machine.init(self)
 
 
 func _process(delta: float) -> void:
 	state_machine.process_frame(delta)
+	atualizar_orientacao_marcas()
+	_atualizar_textura_shader()
 
 
 func _input(event: InputEvent) -> void:
@@ -128,6 +148,7 @@ func tocar_animacao(nome_animacao: String, desincronizar: bool = false) -> void:
 				var total_frames: int = sprite.sprite_frames.get_frame_count(anim_name)
 				if total_frames > 1:
 					sprite.frame = randi_range(0, total_frames - 1)
+	_atualizar_textura_shader()
 
 func atualizar_espelhamento_sprite(direcao_movimento: Vector3) -> void:
 	if sprite == null:
@@ -274,6 +295,7 @@ func take_damage(dano: int = 1) -> void:
 
 	if vida <= 0:
 		die()
+
 func emitir_tinta() -> void:
 	if particulas_tinta == null:
 		return
@@ -315,6 +337,7 @@ func piscar_dano() -> void:
 		if is_instance_valid(sprite) and not is_dead:
 			sprite.modulate = Color.WHITE
 	)
+
 func die() -> void:
 	if is_dead:
 		return
@@ -334,3 +357,62 @@ func die() -> void:
 		await sprite.animation_finished
 
 	queue_free()
+
+func atualizar_orientacao_marcas(forcar: bool = false) -> void:
+	if marcas_container == null:
+		return
+	if not forcar and marcas_container.get_child_count() == 0:
+		return
+
+	var cam: Camera3D = get_viewport().get_camera_3d()
+	if cam == null:
+		return
+
+	var alvo_plano: Vector3 = Vector3(
+		cam.global_position.x,
+		marcas_container.global_position.y,
+		cam.global_position.z
+	)
+	if not marcas_container.global_position.is_equal_approx(alvo_plano):
+		marcas_container.look_at(alvo_plano, Vector3.UP, true)
+		
+func adicionar_marca_tinta(ponto_impacto: Vector3, cena_marca: PackedScene) -> void:
+	if cena_marca == null or marcas_container == null or is_dead:
+		return
+
+	atualizar_orientacao_marcas(true)
+
+	var marca: Node3D = cena_marca.instantiate() as Node3D
+	if marca == null:
+		return
+
+	marcas_container.add_child(marca)
+
+	# Compensa qualquer escala aplicada no nó Enemy (ou em um nó pai dele na fase)
+	var escala_pai: Vector3 = marcas_container.global_basis.get_scale().abs()
+	marca.scale = Vector3(
+		marca.scale.x / maxf(escala_pai.x, 0.001),
+		marca.scale.y / maxf(escala_pai.y, 0.001),
+		marca.scale.z / maxf(escala_pai.z, 0.001)
+	) * escala_marca_tinta
+
+	var pos_local: Vector3 = marcas_container.to_local(ponto_impacto)
+	var offset_frente: float = (0.05 + float(marcas_container.get_child_count()) * 0.002) / maxf(escala_pai.z, 0.001)
+	marca.position = Vector3(pos_local.x, pos_local.y, offset_frente)
+	marca.rotation = Vector3(0.0, 0.0, randf_range(0.0, TAU))
+
+func _atualizar_textura_shader() -> void:
+	if shader_material == null or sprite == null or sprite.sprite_frames == null:
+		return
+	if not sprite.sprite_frames.has_animation(sprite.animation):
+		return
+
+	var tex: Texture2D = sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
+	if tex != _ultima_textura_shader:
+		_ultima_textura_shader = tex
+		shader_material.set_shader_parameter("textura_atual", tex)
+
+func set_cores_invertidas(ativo: bool) -> void:
+	inverter_cores = ativo
+	if shader_material != null:
+		shader_material.set_shader_parameter("inverter", 1.0 if ativo else 0.0)

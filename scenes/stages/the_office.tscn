@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://dmpu3keybnjma" path="res://scenes/entities/photo_target_test.tscn" id="9_uvm62"]
 [ext_resource type="Texture2D" path="res://assets/decor/cachorro_morto.png" id="10_cao"]
 [ext_resource type="Texture2D" path="res://assets/decor/corpo_terno.png" id="11_corpo"]
+[ext_resource type="PackedScene" uid="uid://bxtainu3ugydv" path="res://scenes/Objects/impressora.tscn" id="12_impressora"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8h471"]
 sky_top_color = Color(1, 1, 1, 1)
@@ -951,7 +952,7 @@ parameters/looping = true
 script = ExtResource("7_mxpuq")
 
 [node name="AmmoPickup" parent="." unique_id=1115000414 instance=ExtResource("8_g52yc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.528, 1.5, 0)
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 34.528, 1.1693294, 0)
 
 [node name="PhotoTargetTest" parent="." unique_id=1848643112 instance=ExtResource("9_uvm62")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.3480577, 0.2207151, 73.26332)
@@ -1207,3 +1208,6 @@ billboard = 2
 shaded = true
 alpha_cut = 1
 texture = ExtResource("10_cao")
+
+[node name="Impressora" parent="." unique_id=1293666625 instance=ExtResource("12_impressora")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.13722, 1.3821099, 16.2569)

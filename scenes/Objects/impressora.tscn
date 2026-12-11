@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bxtainu3ugydv"]
+
+[ext_resource type="Script" uid="uid://3xh7xvw4j0o2" path="res://scripts/world/impressora_defeituosa.gd" id="1_yyfbu"]
+[ext_resource type="Texture2D" uid="uid://dg1h062fyiomg" path="res://assets/world/impressora_defeituosa.png" id="2_1mo3w"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1mo3w"]
+size = Vector3(1.829834, 1.8857422, 1)
+
+[node name="Impressora" type="StaticBody3D" unique_id=1293666625]
+collision_layer = 4
+script = ExtResource("1_yyfbu")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=360118088]
+billboard = 2
+texture = ExtResource("2_1mo3w")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1479850015]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.009155273, 0.096191406, 0)
+shape = SubResource("BoxShape3D_1mo3w")

@@ -4,7 +4,7 @@ extends Node3D
 signal ammo_changed(no_pente: int, na_reserva: int)
 
 @onready var animation: AnimationPlayer = $AnimationPlayer
-@onready var sprite: AnimatedSprite2D = $CanvasLayer/Control/AnimatedSprite2D
+@onready var sprite: AnimatedSprite2D = $Arma/Control/AnimatedSprite2D
 @onready var hit_box: Area3D = $Hit
 
 # Configuração do Raycast
@@ -65,7 +65,9 @@ func _physics_process(_delta: float) -> void:
 
 	# Disparo.
 	if Input.is_action_just_pressed("shoot"):
-		if municao_no_pente > 0:
+		if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+			return
+		elif municao_no_pente > 0:
 			shoot()
 		elif municao_reserva > 0:
 			reload()
@@ -136,9 +138,15 @@ func shoot() -> void:
 
 	var collider_frente: Object = res_frente.get("collider") as Object
 	var inimigo_frente: Node = obter_inimigo(collider_frente)
+	var alvo_foto_frente: PhotoTarget = obter_photo_target(collider_frente)
 
 	if inimigo_frente != null:
 		eliminar_inimigo(inimigo_frente)
+		acertou_alvo = true
+
+	elif alvo_foto_frente != null:
+		# Entidade fotografável (civil ou inimigo disfarçado).
+		alvo_foto_frente.take_damage(1)
 		acertou_alvo = true
 
 	elif collider_frente is RigidBody3D:
@@ -376,6 +384,21 @@ func obter_inimigo(obj: Object) -> Node:
 	while atual != null:
 		if atual is Enemy or atual.is_in_group("Enemy"):
 			return atual
+
+		atual = atual.get_parent()
+
+	return null
+
+
+func obter_photo_target(obj: Object) -> PhotoTarget:
+	if obj == null or not (obj is Node):
+		return null
+
+	var atual: Node = obj as Node
+
+	while atual != null:
+		if atual is PhotoTarget:
+			return atual as PhotoTarget
 
 		atual = atual.get_parent()
 

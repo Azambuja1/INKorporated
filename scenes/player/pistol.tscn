@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bieijtfqxv3tm" path="res://scripts/player/pistol.gd" id="1_pd0w2"]
 [ext_resource type="Script" uid="uid://b0sswgh6tovqq" path="res://scripts/player/hud.gd" id="3_xojif"]
 [ext_resource type="AudioStream" uid="uid://c3h4av6afplgs" path="res://assets/gun/som_tiro.mp3" id="4_p51l3"]
+[ext_resource type="Texture2D" path="res://assets/camera/icone_foto.png" id="5_fotoicon"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pd0w2"]
 atlas = ExtResource("1_fux5x")
@@ -218,11 +219,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.014546007, 1.1939845, -15.5
 shape = SubResource("BoxShape3D_g4v7s")
 debug_color = Color(0.9929151, 0, 0.25183216, 0.41960785)
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=414721615 node_paths=PackedStringArray("ammo_label", "stamina_bar")]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=414721615 node_paths=PackedStringArray("ammo_label", "stamina_bar", "fotos_label")]
 layer = 2
 script = ExtResource("3_xojif")
-ammo_label = NodePath("MarginContainer/AmmoLabel")
+ammo_label = NodePath("MarginContainer/Linhas/AmmoLabel")
 stamina_bar = NodePath("MarginContainer2/StaminaBar")
+fotos_label = NodePath("MarginContainer/Linhas/FotosRow/FotosLabel")
 estilo_cruz = false
 
 [node name="MarginContainer" type="MarginContainer" parent="HUD" unique_id=718253217]
@@ -238,7 +240,31 @@ grow_vertical = 0
 theme_override_constants/margin_right = 32
 theme_override_constants/margin_bottom = 24
 
-[node name="AmmoLabel" type="Label" parent="HUD/MarginContainer" unique_id=26275745]
+[node name="Linhas" type="VBoxContainer" parent="HUD/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="FotosRow" type="HBoxContainer" parent="HUD/MarginContainer/Linhas"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 2
+
+[node name="FotosIcon" type="TextureRect" parent="HUD/MarginContainer/Linhas/FotosRow"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("5_fotoicon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FotosLabel" type="Label" parent="HUD/MarginContainer/Linhas/FotosRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "3"
+
+[node name="AmmoLabel" type="Label" parent="HUD/MarginContainer/Linhas" unique_id=26275745]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)

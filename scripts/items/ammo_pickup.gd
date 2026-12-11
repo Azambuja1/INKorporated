@@ -2,6 +2,7 @@ class_name AmmoPickup
 extends Area3D
 
 @export var quantidade_municao: int = 8
+@export var quantidade_fotos: int = 3
 @export var velocidade_rotacao: float = 2.5
 @export var som_coleta: AudioStreamPlayer
 @export var variacao_pitch: float = 0.08
@@ -28,11 +29,18 @@ func _on_body_entered(body: Node3D) -> void:
 	if not (body is Player or body.is_in_group("Player")):
 		return
 
-	var alvo_arma: Node = _encontrar_arma(body)
-	if alvo_arma == null:
-		return
+	var adicionou: bool = false
 
-	var adicionou: bool = bool(alvo_arma.call("adicionar_municao", quantidade_municao))
+	var alvo_arma: Node = _encontrar_no_com_metodo(body, "adicionar_municao")
+	if alvo_arma != null:
+		adicionou = bool(alvo_arma.call("adicionar_municao", quantidade_municao))
+
+	var alvo_camera: Node = _encontrar_no_com_metodo(body, "adicionar_fotos")
+	if alvo_camera != null:
+		if bool(alvo_camera.call("adicionar_fotos", quantidade_fotos)):
+			adicionou = true
+
+	# Só some se reabasteceu balas ou fotos.
 	if not adicionou:
 		return
 
@@ -51,12 +59,12 @@ func coletar() -> void:
 
 	queue_free()
 
-func _encontrar_arma(jogador: Node) -> Node:
-	if jogador.has_method("adicionar_municao"):
+func _encontrar_no_com_metodo(jogador: Node, metodo: StringName) -> Node:
+	if jogador.has_method(metodo):
 		return jogador
 
 	for filho: Node in jogador.find_children("*", "Node", true, false):
-		if filho.has_method("adicionar_municao"):
+		if filho.has_method(metodo):
 			return filho
 
 	return null

@@ -4,6 +4,7 @@ extends CanvasLayer
 @export var ammo_label: Label
 @export var stamina_bar: ProgressBar
 @export var vida_label: Label
+@export var fotos_label: Label
 
 @export_group("Retículo de Mira")
 @export var mostrar_mira: bool = true
@@ -23,6 +24,14 @@ extends CanvasLayer
 @export var tempo_fade_in_dano: float = 0.12
 @export var tempo_fade_out_dano: float = 0.55
 
+@export_group("Alerta de Civil Morto")
+@export var cor_alerta_civil: Color = Color(0.85, 0.02, 0.02, 1.0)
+@export_range(0.0, 1.0) var intensidade_alerta_civil: float = 0.6
+@export var tempo_fade_in_alerta: float = 0.05
+@export var tempo_fade_out_alerta: float = 0.9
+
+var alerta_overlay: ColorRect = null
+var alerta_tween: Tween = null
 var damage_tween: Tween = null
 var mira_tween: Tween = null
 var reticulo: ReticuloMira = null
@@ -118,6 +127,35 @@ void fragment() {
 	move_child(overlay, 0)
 	damage_overlay = overlay
 
+func _garantir_overlay_alerta() -> void:
+	if alerta_overlay != null:
+		return
+
+	alerta_overlay = ColorRect.new()
+	alerta_overlay.name = "AlertaVermelho"
+	alerta_overlay.color = cor_alerta_civil
+	alerta_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	alerta_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	alerta_overlay.modulate = Color(1.0, 1.0, 1.0, 0.0)
+	add_child(alerta_overlay)
+
+func piscar_vermelho() -> void:
+	_garantir_overlay_alerta()
+
+	if alerta_tween != null and alerta_tween.is_running():
+		alerta_tween.kill()
+
+	alerta_overlay.color = cor_alerta_civil
+	alerta_overlay.modulate.a = 0.0
+
+	alerta_tween = create_tween()
+	alerta_tween.tween_property(alerta_overlay, "modulate:a", intensidade_alerta_civil, tempo_fade_in_alerta)\
+		.set_trans(Tween.TRANS_SINE)\
+		.set_ease(Tween.EASE_OUT)
+	alerta_tween.tween_property(alerta_overlay, "modulate:a", 0.0, tempo_fade_out_alerta)\
+		.set_trans(Tween.TRANS_SINE)\
+		.set_ease(Tween.EASE_IN)
+
 func piscar_dano() -> void:
 	_garantir_overlay_dano()
 	if damage_overlay == null:
@@ -152,6 +190,13 @@ func escurecer_morte() -> void:
 func atualizar_vida(atual: int, maxima: int) -> void:
 	if vida_label != null:
 		vida_label.text = "%d / %d" % [atual, maxima]
+
+func atualizar_fotos(atual: int, maxima: int) -> void:
+	if fotos_label == null:
+		return
+
+	fotos_label.text = "%d" % atual
+	fotos_label.modulate = Color(1.0, 0.35, 0.35, 1.0) if atual <= 0 else Color.WHITE
 
 func atualizar_municao(atual: int, maxima: int) -> void:
 	if ammo_label == null:

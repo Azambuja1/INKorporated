@@ -1,23 +1,34 @@
 [gd_scene format=3 uid="uid://dmpu3keybnjma"]
 
 [ext_resource type="Script" uid="uid://c21xxqj8oq07o" path="res://scripts/entities/photo_target.gd" id="1_target"]
+[ext_resource type="SpriteFrames" uid="uid://b7dp7agia5d10" path="res://resources/civis/civil_1_mulher_silhueta.tres" id="2_sil1"]
+[ext_resource type="SpriteFrames" uid="uid://b3lx611vw0ds8" path="res://resources/civis/civil_2_homem_boina_silhueta.tres" id="3_sil2"]
+[ext_resource type="SpriteFrames" uid="uid://78x31rilykbm" path="res://resources/civis/civil_3_senhor_oculos_silhueta.tres" id="4_sil3"]
+[ext_resource type="SpriteFrames" uid="uid://bm2g33bwneyc8" path="res://resources/civis/civil_1_mulher_cor.tres" id="5_cor1"]
+[ext_resource type="SpriteFrames" uid="uid://blt2ly8idb5eu" path="res://resources/civis/civil_2_homem_boina_cor.tres" id="6_cor2"]
+[ext_resource type="SpriteFrames" uid="uid://xfqiayyon0sa" path="res://resources/civis/civil_3_senhor_oculos_cor.tres" id="7_cor3"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_target"]
 radius = 0.45
 height = 1.8
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_target"]
-radius = 0.45
-height = 1.8
-
 [node name="PhotoTargetTest" type="CharacterBody3D" unique_id=1848643112]
+collision_layer = 4
+collision_mask = 2
 script = ExtResource("1_target")
-nome_exibicao = "Alvo de Teste"
+silhouette_variations = Array[SpriteFrames]([ExtResource("2_sil1"), ExtResource("3_sil2"), ExtResource("4_sil3")])
+person_sprite_variations = Array[SpriteFrames]([ExtResource("5_cor1"), ExtResource("6_cor2"), ExtResource("7_cor3")])
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1649184903]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("CapsuleShape3D_target")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1562749479]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
-mesh = SubResource("CapsuleMesh_target")
+[node name="Sprite3D" type="AnimatedSprite3D" parent="." unique_id=1876543210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.928, 0)
+pixel_size = 0.008
+billboard = 2
+shaded = true
+alpha_cut = 1
+sprite_frames = ExtResource("2_sil1")
+animation = &"idle"
+autoplay = "idle"

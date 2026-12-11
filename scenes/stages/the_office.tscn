@@ -8,6 +8,9 @@
 [ext_resource type="AudioStream" uid="uid://dhoc73tyy2hky" path="res://assets/world/fase2.mp3" id="6_vqq4x"]
 [ext_resource type="Script" uid="uid://cd0prxkb31ptt" path="res://scripts/world/musica_fundo.gd" id="7_mxpuq"]
 [ext_resource type="PackedScene" uid="uid://c7ga0yuwj1gk3" path="res://scenes/player/ammo_pickup.tscn" id="8_g52yc"]
+[ext_resource type="PackedScene" uid="uid://dmpu3keybnjma" path="res://scenes/entities/photo_target_test.tscn" id="9_uvm62"]
+[ext_resource type="Texture2D" path="res://assets/decor/cachorro_morto.png" id="10_cao"]
+[ext_resource type="Texture2D" path="res://assets/decor/corpo_terno.png" id="11_corpo"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8h471"]
 sky_top_color = Color(1, 1, 1, 1)
@@ -949,3 +952,258 @@ script = ExtResource("7_mxpuq")
 
 [node name="AmmoPickup" parent="." unique_id=1115000414 instance=ExtResource("8_g52yc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.528, 1.5, 0)
+
+[node name="PhotoTargetTest" parent="." unique_id=1848643112 instance=ExtResource("9_uvm62")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.3480577, 0.2207151, 73.26332)
+is_real_person = false
+
+[node name="PhotoTargetTest2" parent="." unique_id=1414237233 instance=ExtResource("9_uvm62")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8128934, 0.20138526, 70.78841)
+
+[node name="decoracoes" type="Node3D" parent="."]
+
+[node name="Cachorro1" type="Sprite3D" parent="decoracoes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.99, 0.638, -8.28)
+pixel_size = 0.00704
+billboard = 2
+shaded = true
+alpha_cut = 1
+flip_h = true
+texture = ExtResource("10_cao")
+
+[node name="Corpo2" type="Sprite3D" parent="decoracoes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.31, 0.758, 21.32)
+pixel_size = 0.006
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture = ExtResource("11_corpo")
+
+[node name="Cachorro3" type="Sprite3D" parent="decoracoes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.91, 0.517, -22.14)
+pixel_size = 0.00543
+billboard = 2
+shaded = true
+alpha_cut = 1
+flip_h = true
+texture = ExtResource("10_cao")
+
+[node name="Corpo4" type="Sprite3D" parent="decoracoes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.68, 0.758, -3.10)
+pixel_size = 0.006
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture = ExtResource("11_corpo")
+
+[node name="Cachorro5" type="Sprite3D" parent="decoracoes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.84, 0.583, -21.53)
+pixel_size = 0.0063
+billboard = 2
+shaded = true
+alpha_cut = 1
+flip_h = true
+texture = ExtResource("10_cao")
+
+[node name="Corpo6" type="Sprite3D" parent="decoracoes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.15, 0.8, 13.60)
+pixel_size = 0.00639
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture = ExtResource("11_corpo")
+
+[node name="Cachorro7" type="Sprite3D" parent="decoracoes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.06, 0.633, 15.72)
+pixel_size = 0.00697
+billboard = 2
+shaded = true
+alpha_cut = 1
+flip_h = true
+texture = ExtResource("10_cao")
+
+[node name="Corpo8" type="Sprite3D" parent="decoracoes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.94, 0.871, 16.12)
+pixel_size = 0.00705
+billboard = 2
+shaded = true
+alpha_cut = 1
+flip_h = true
+texture = ExtResource("11_corpo")
+
+[node name="Cachorro9" type="Sprite3D" parent="decoracoes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.87, 0.626, 22.21)
+pixel_size = 0.00688
+billboard = 2
+shaded = true
+alpha_cut = 1
+flip_h = true
+texture = ExtResource("10_cao")
+
+[node name="Corpo10" type="Sprite3D" parent="decoracoes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.03, 0.731, -0.57)
+pixel_size = 0.00575
+billboard = 2
+shaded = true
+alpha_cut = 1
+flip_h = true
+texture = ExtResource("11_corpo")
+
+[node name="Cachorro11" type="Sprite3D" parent="decoracoes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.62, 0.627, -14.44)
+pixel_size = 0.0069
+billboard = 2
+shaded = true
+alpha_cut = 1
+flip_h = true
+texture = ExtResource("10_cao")
+
+[node name="Corpo12" type="Sprite3D" parent="decoracoes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 0.76, -12.62)
+pixel_size = 0.00602
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture = ExtResource("11_corpo")
+
+[node name="Cachorro13" type="Sprite3D" parent="decoracoes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.57, 0.605, 8.00)
+pixel_size = 0.0066
+billboard = 2
+shaded = true
+alpha_cut = 1
+flip_h = true
+texture = ExtResource("10_cao")
+
+[node name="Corpo14" type="Sprite3D" parent="decoracoes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.36, 0.816, -18.04)
+pixel_size = 0.00654
+billboard = 2
+shaded = true
+alpha_cut = 1
+flip_h = true
+texture = ExtResource("11_corpo")
+
+[node name="Cachorro15" type="Sprite3D" parent="decoracoes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.06, 0.534, -9.37)
+pixel_size = 0.00565
+billboard = 2
+shaded = true
+alpha_cut = 1
+flip_h = true
+texture = ExtResource("10_cao")
+
+[node name="Corpo16" type="Sprite3D" parent="decoracoes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.95, 0.845, 3.27)
+pixel_size = 0.00681
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture = ExtResource("11_corpo")
+
+[node name="Cachorro17" type="Sprite3D" parent="decoracoes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.89, 0.511, 13.52)
+pixel_size = 0.00534
+billboard = 2
+shaded = true
+alpha_cut = 1
+flip_h = true
+texture = ExtResource("10_cao")
+
+[node name="Corpo18" type="Sprite3D" parent="decoracoes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.93, 0.795, 8.63)
+pixel_size = 0.00634
+billboard = 2
+shaded = true
+alpha_cut = 1
+flip_h = true
+texture = ExtResource("11_corpo")
+
+[node name="Cachorro19" type="Sprite3D" parent="decoracoes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.17, 0.636, -10.89)
+pixel_size = 0.00702
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture = ExtResource("10_cao")
+
+[node name="Corpo20" type="Sprite3D" parent="decoracoes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.88, 0.803, 8.24)
+pixel_size = 0.00642
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture = ExtResource("11_corpo")
+
+[node name="Cachorro21" type="Sprite3D" parent="decoracoes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.93, 0.498, 2.39)
+pixel_size = 0.00517
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture = ExtResource("10_cao")
+
+[node name="Corpo22" type="Sprite3D" parent="decoracoes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.13, 0.748, 15.99)
+pixel_size = 0.00591
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture = ExtResource("11_corpo")
+
+[node name="Cachorro23" type="Sprite3D" parent="decoracoes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.67, 0.599, 69.75)
+pixel_size = 0.00652
+billboard = 2
+shaded = true
+alpha_cut = 1
+flip_h = true
+texture = ExtResource("10_cao")
+
+[node name="Corpo24" type="Sprite3D" parent="decoracoes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.97, 0.885, 59.77)
+pixel_size = 0.00718
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture = ExtResource("11_corpo")
+
+[node name="Cachorro25" type="Sprite3D" parent="decoracoes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.42, 0.582, 73.52)
+pixel_size = 0.00629
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture = ExtResource("10_cao")
+
+[node name="Corpo26" type="Sprite3D" parent="decoracoes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.66, 0.828, 58.11)
+pixel_size = 0.00665
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture = ExtResource("11_corpo")
+
+[node name="Cachorro27" type="Sprite3D" parent="decoracoes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.43, 0.514, 42.01)
+pixel_size = 0.00539
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture = ExtResource("10_cao")
+
+[node name="Corpo28" type="Sprite3D" parent="decoracoes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.60, 0.887, 30.34)
+pixel_size = 0.00719
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture = ExtResource("11_corpo")
+
+[node name="Cachorro29" type="Sprite3D" parent="decoracoes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.596, 50.24)
+pixel_size = 0.00648
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture = ExtResource("10_cao")

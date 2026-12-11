@@ -17,6 +17,7 @@ signal ammo_changed(no_pente: int, na_reserva: int)
 @export var forca_tiro: float = 18.0
 @export var impulso_vertical: float = 0.25
 @export var alcance_tiro: float = 30.0
+@export var cena_marca_tinta: PackedScene
 
 @export_group("Áudio")
 @export var som_tiro: AudioStreamPlayer
@@ -26,6 +27,7 @@ var municao_no_pente: int = 0
 var municao_reserva: int = 0
 var is_shooting: bool = false
 var is_reloading: bool = false
+var is_pulling: bool = false
 
 func _ready() -> void:
 	municao_no_pente = capacidade_pente
@@ -37,9 +39,10 @@ func _ready() -> void:
 			break
 
 	call_deferred("_notificar_hud")
+	tocar_pull_inicial()
 
 func _physics_process(_delta: float) -> void:
-	if is_shooting or is_reloading:
+	if is_shooting or is_reloading or is_pulling:
 		return
 
 	if Input.is_action_just_pressed("reload") and municao_no_pente < capacidade_pente and municao_reserva > 0:
@@ -57,6 +60,15 @@ func _physics_process(_delta: float) -> void:
 
 	if animation.current_animation != "idle":
 		animation.play("idle")
+
+func tocar_pull_inicial() -> void:
+	if not animation.has_animation("pull"):
+		return
+
+	is_pulling = true
+	animation.play("pull")
+	await animation.animation_finished
+	is_pulling = false
 
 func shoot() -> void:
 	is_shooting = true
@@ -79,15 +91,27 @@ func shoot() -> void:
 	var res_frente: Dictionary = check_raycast(destino_frente, origem_tiro)
 	var collider_frente: Object = res_frente.get("collider") as Object
 	var inimigo_frente: Node = obter_inimigo(collider_frente)
+	var destrutivel_frente: Node = obter_destrutivel(collider_frente)
 
 	if inimigo_frente != null:
+		if res_frente.has("position") and inimigo_frente.has_method("adicionar_marca_tinta"):
+			inimigo_frente.call("adicionar_marca_tinta", res_frente["position"] as Vector3, cena_marca_tinta)
 		eliminar_inimigo(inimigo_frente)
+		acertou_alvo = true
+	elif destrutivel_frente != null:
+		if res_frente.has("position") and res_frente.has("normal"):
+			criar_marca_cenario(res_frente["position"] as Vector3, res_frente["normal"] as Vector3, collider_frente)
+		destrutivel_frente.call("take_damage", 1)
 		acertou_alvo = true
 	elif collider_frente is RigidBody3D:
 		var movel_frente: RigidBody3D = collider_frente as RigidBody3D
 		var ponto_frente: Vector3 = res_frente["position"] as Vector3 if res_frente.has("position") else movel_frente.global_position
+		if res_frente.has("normal"):
+			criar_marca_cenario(ponto_frente, res_frente["normal"] as Vector3, movel_frente)
 		empurrar_movel(movel_frente, ponto_frente)
 		acertou_alvo = true
+	elif collider_frente != null and res_frente.has("position") and res_frente.has("normal"):
+		criar_marca_cenario(res_frente["position"] as Vector3, res_frente["normal"] as Vector3, collider_frente)
 
 	# 2. Fallback: área de assistência da pistola (caso o inimigo esteja muito perto)
 	if not acertou_alvo:
@@ -104,12 +128,42 @@ func shoot() -> void:
 			var res: Dictionary = check_raycast(area_inimigo.global_position, origem_tiro)
 			var collider: Object = res.get("collider") as Object
 			if obter_inimigo(collider) == inimigo_alvo:
+				if res.has("position") and inimigo_alvo.has_method("adicionar_marca_tinta"):
+					inimigo_alvo.call("adicionar_marca_tinta", res["position"] as Vector3, cena_marca_tinta)
 				eliminar_inimigo(inimigo_alvo)
 				break
 
 	animation.play("shoot")
 	await animation.animation_finished
 	is_shooting = false
+
+func criar_marca_cenario(ponto: Vector3, normal: Vector3, alvo: Object) -> void:
+	if cena_marca_tinta == null or normal.length_squared() < 0.001:
+		return
+
+	var marca: Node3D = cena_marca_tinta.instantiate() as Node3D
+	if marca == null:
+		return
+
+	var normal_dir: Vector3 = normal.normalized()
+	var pai: Node = alvo as Node if alvo is RigidBody3D else get_tree().current_scene
+	if pai == null:
+		marca.queue_free()
+		return
+
+	pai.add_child(marca)
+
+	# Deslocamento leve na normal evita Z-fighting contra a parede e entre marcas sobrepostas
+	marca.global_position = ponto + normal_dir * randf_range(0.012, 0.022)
+
+	# Evita erro do look_at quando o tiro acerta o chão ou teto (normal paralela a Vector3.UP)
+	var up_ref: Vector3 = Vector3.FORWARD if absf(normal_dir.dot(Vector3.UP)) > 0.99 else Vector3.UP
+	marca.look_at(marca.global_position + normal_dir, up_ref, true)
+	marca.rotate_object_local(Vector3.BACK, randf_range(0.0, TAU))
+
+	if marca.has_method("registrar_no_cenario"):
+		marca.call("registrar_no_cenario")
+
 func tocar_som_tiro() -> void:
 	if som_tiro == null or som_tiro.stream == null:
 		return
@@ -123,8 +177,8 @@ func reload() -> void:
 
 	is_reloading = true
 
-	if animation.has_animation("reload"):
-		animation.play("reload")
+	if animation.has_animation("pull"):
+		animation.play("pull")
 		await animation.animation_finished
 	else:
 		await get_tree().create_timer(tempo_recarga).timeout
@@ -166,6 +220,25 @@ func obter_inimigo(obj: Object) -> Node:
 	var atual: Node = node.get_parent()
 	while atual != null:
 		if atual is Enemy or atual.is_in_group("Enemy"):
+			return atual
+		atual = atual.get_parent()
+
+	return null
+
+func obter_destrutivel(obj: Object) -> Node:
+	if obj == null or not (obj is Node):
+		return null
+
+	var node: Node = obj as Node
+	if node.has_method("take_damage") and not (node is Player):
+		return node
+
+	if node.owner != null and node.owner.has_method("take_damage") and not (node.owner is Player):
+		return node.owner
+
+	var atual: Node = node.get_parent()
+	while atual != null:
+		if atual.has_method("take_damage") and not (atual is Player):
 			return atual
 		atual = atual.get_parent()
 

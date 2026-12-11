@@ -1,52 +1,49 @@
 [gd_scene format=3 uid="uid://bamoy8oavd7kf"]
 
-[ext_resource type="Texture2D" uid="uid://cyn66gmn0jyfi" path="res://assets/gun/MCGUN1.png" id="1_fux5x"]
 [ext_resource type="Script" uid="uid://bieijtfqxv3tm" path="res://scripts/player/pistol.gd" id="1_pd0w2"]
+[ext_resource type="Texture2D" uid="uid://2o3o0bdf3mdp" path="res://assets/gun/129 Sem Título_20261211150941.png" id="2_wlq6k"]
+[ext_resource type="Texture2D" uid="uid://cka85p8iqecp1" path="res://assets/gun/129 Sem Título_20261211152620.png" id="3_bu1s5"]
 [ext_resource type="Script" uid="uid://b0sswgh6tovqq" path="res://scripts/player/hud.gd" id="3_xojif"]
+[ext_resource type="Texture2D" uid="uid://d2wrgnu3vdml6" path="res://assets/gun/129 Sem Título_20261211152410.png" id="4_fbc6n"]
 [ext_resource type="AudioStream" uid="uid://c3h4av6afplgs" path="res://assets/gun/som_tiro.mp3" id="4_p51l3"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_pd0w2"]
-atlas = ExtResource("1_fux5x")
-region = Rect2(0, 0, 254, 140)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_xojif"]
-atlas = ExtResource("1_fux5x")
-region = Rect2(0, 0, 254, 140)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_p51l3"]
-atlas = ExtResource("1_fux5x")
-region = Rect2(254, 0, 254, 140)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_wlq6k"]
-atlas = ExtResource("1_fux5x")
-region = Rect2(0, 140, 254, 140)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_r0oyt"]
-atlas = ExtResource("1_fux5x")
-region = Rect2(254, 140, 254, 140)
+[ext_resource type="Texture2D" uid="uid://ddu3ckchljg1i" path="res://assets/gun/129 Sem Título_20261211145121.png" id="5_gfe6c"]
+[ext_resource type="Texture2D" uid="uid://cps3s02ykwywb" path="res://assets/player/131 Sem Título_20261211153539.png" id="7_fbc6n"]
+[ext_resource type="Texture2D" uid="uid://cm64mhsq32inn" path="res://assets/player/131 Sem Título_20261211153517.png" id="8_cc15b"]
+[ext_resource type="Texture2D" uid="uid://6asyf0retng" path="res://assets/player/131 Sem Título_20261211153505.png" id="9_jtoeo"]
+[ext_resource type="Texture2D" uid="uid://d05ubputpnn8m" path="res://assets/player/131 Sem Título_20261211153453.png" id="10_1v0rp"]
+[ext_resource type="Texture2D" uid="uid://8ioys1w1kusn" path="res://assets/player/131 Sem Título_20261211153437.png" id="10_peepv"]
+[ext_resource type="Texture2D" uid="uid://u5ngh5dujelh" path="res://assets/player/131 Sem Título_20261211153442.png" id="11_wvd4g"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_pd0w2")
+"texture": ExtResource("2_wlq6k")
 }],
 "loop": 1,
 "name": &"idle",
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 0.5,
-"texture": SubResource("AtlasTexture_xojif")
+"duration": 1.0,
+"texture": ExtResource("3_bu1s5")
 }, {
-"duration": 0.5,
-"texture": SubResource("AtlasTexture_p51l3")
+"duration": 1.0,
+"texture": ExtResource("4_fbc6n")
 }, {
-"duration": 0.5,
-"texture": SubResource("AtlasTexture_wlq6k")
+"duration": 1.0,
+"texture": ExtResource("2_wlq6k")
+}],
+"loop": 1,
+"name": &"pull",
+"speed": 5.0
 }, {
-"duration": 0.5,
-"texture": SubResource("AtlasTexture_r0oyt")
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_wlq6k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_gfe6c")
 }],
 "loop": 1,
 "name": &"shoot",
@@ -94,7 +91,7 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_pd0w2"]
 resource_name = "idle"
-length = 0.001
+length = 0.5
 loop_mode = 1
 step = 0.2
 tracks/0/type = "value"
@@ -122,9 +119,38 @@ tracks/1/keys = {
 "values": [0]
 }
 
+[sub_resource type="Animation" id="Animation_bu1s5"]
+resource_name = "pull"
+length = 0.5
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Arma/Control/AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.19999999, 0.39999998),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 0, 0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Arma/Control/AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"pull"]
+}
+
 [sub_resource type="Animation" id="Animation_xojif"]
 resource_name = "shoot"
-length = 0.25000625
+length = 0.3
 step = 0.0625
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -145,10 +171,10 @@ tracks/1/path = NodePath("Arma/Control/AnimatedSprite2D:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.0625, 0.125, 0.1875, 21.75),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.0625, 0.1875, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [1, 2, 3, 0, 3]
+"values": [1, 2, 0, 3]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -167,6 +193,7 @@ tracks/2/keys = {
 _data = {
 &"RESET": SubResource("Animation_fux5x"),
 &"idle": SubResource("Animation_pd0w2"),
+&"pull": SubResource("Animation_bu1s5"),
 &"shoot": SubResource("Animation_xojif")
 }
 
@@ -189,22 +216,25 @@ som_tiro = NodePath("SomTiro")
 
 [node name="Control" type="Control" parent="Arma" unique_id=1349414452]
 layout_mode = 3
-anchors_preset = 7
-anchor_left = 0.5
+anchors_preset = 3
+anchor_left = 1.0
 anchor_top = 1.0
-anchor_right = 0.5
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -20.0
-offset_top = -40.0
-offset_right = 20.0
-grow_horizontal = 2
+offset_left = -295.0
+offset_top = -30.0
+offset_right = -295.0
+offset_bottom = -30.0
+grow_horizontal = 0
 grow_vertical = 0
 size_flags_vertical = 4
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Arma/Control" unique_id=859690126]
 position = Vector2(-5, -31)
+scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 animation = &"idle"
+offset = Vector2(-60, -200)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1726689477]
 libraries/ = SubResource("AnimationLibrary_p51l3")
@@ -218,11 +248,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.014546007, 1.1939845, -15.5
 shape = SubResource("BoxShape3D_g4v7s")
 debug_color = Color(0.9929151, 0, 0.25183216, 0.41960785)
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=414721615 node_paths=PackedStringArray("ammo_label", "stamina_bar")]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=414721615 node_paths=PackedStringArray("ammo_label", "stamina_bar", "barra_vida")]
 layer = 2
 script = ExtResource("3_xojif")
 ammo_label = NodePath("MarginContainer/AmmoLabel")
 stamina_bar = NodePath("MarginContainer2/StaminaBar")
+barra_vida = NodePath("BarraVida")
+sprites_vida = Array[Texture2D]([ExtResource("10_peepv"), ExtResource("11_wvd4g"), ExtResource("10_1v0rp"), ExtResource("9_jtoeo"), ExtResource("8_cc15b"), ExtResource("7_fbc6n")])
 estilo_cruz = false
 
 [node name="MarginContainer" type="MarginContainer" parent="HUD" unique_id=718253217]
@@ -262,6 +294,11 @@ theme_override_styles/background = SubResource("StyleBoxFlat_xojif")
 theme_override_styles/fill = SubResource("StyleBoxFlat_p51l3")
 value = 100.0
 show_percentage = false
+
+[node name="BarraVida" type="Sprite2D" parent="HUD" unique_id=640587895]
+position = Vector2(104, 283)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("7_fbc6n")
 
 [node name="SomTiro" type="AudioStreamPlayer" parent="." unique_id=636640561]
 stream = ExtResource("4_p51l3")

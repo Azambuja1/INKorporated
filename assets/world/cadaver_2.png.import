@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dik2w1dr31lr6"
-path="res://.godot/imported/PIST1.png-c6b02403c4a7fed3c04b2cbebea750a5.ctex"
+uid="uid://bypaj5e3kk2gp"
+path="res://.godot/imported/cadaver_2.png-ba822920c091f34cbf2002da4e14d5b8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/gun/PIST1.png"
-dest_files=["res://.godot/imported/PIST1.png-c6b02403c4a7fed3c04b2cbebea750a5.ctex"]
+source_file="res://assets/world/cadaver_2.png"
+dest_files=["res://.godot/imported/cadaver_2.png-ba822920c091f34cbf2002da4e14d5b8.ctex"]
 
 [params]
 

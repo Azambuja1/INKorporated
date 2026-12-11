@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cd4avc7jgo2kh"
-path="res://.godot/imported/PICK1.png-e4b316b0729d208f2b561439a86f89b5.ctex"
+uid="uid://d05ubputpnn8m"
+path="res://.godot/imported/131 Sem Título_20261211153453.png-4b3e09ed4c5a59071a18a6836e32ad95.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/gun/PICK1.png"
-dest_files=["res://.godot/imported/PICK1.png-e4b316b0729d208f2b561439a86f89b5.ctex"]
+source_file="res://assets/player/131 Sem Título_20261211153453.png"
+dest_files=["res://.godot/imported/131 Sem Título_20261211153453.png-4b3e09ed4c5a59071a18a6836e32ad95.ctex"]
 
 [params]
 

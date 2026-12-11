@@ -3,7 +3,10 @@ extends CanvasLayer
 
 @export var ammo_label: Label
 @export var stamina_bar: ProgressBar
-@export var vida_label: Label
+
+@export_group("Vida")
+@export var barra_vida: Sprite2D
+@export var sprites_vida: Array[Texture2D] = []
 
 @export_group("Retículo de Mira")
 @export var mostrar_mira: bool = true
@@ -23,6 +26,11 @@ extends CanvasLayer
 @export var tempo_fade_in_dano: float = 0.12
 @export var tempo_fade_out_dano: float = 0.55
 
+var _vida_anterior: int = -1
+var _escala_inicial_vida: Vector2 = Vector2.ONE
+var _escala_vida_salva: bool = false
+var _tween_vida: Tween = null
+
 var damage_tween: Tween = null
 var mira_tween: Tween = null
 var reticulo: ReticuloMira = null
@@ -30,6 +38,7 @@ var reticulo: ReticuloMira = null
 func _ready() -> void:
 	add_to_group("HUD")
 	_buscar_elementos_ui()
+	_salvar_escala_inicial_vida()
 	_garantir_overlay_dano()
 	_garantir_reticulo()
 	if stamina_bar != null:
@@ -38,14 +47,23 @@ func _ready() -> void:
 func _buscar_elementos_ui() -> void:
 	if ammo_label == null:
 		for filho: Node in find_children("*", "Label", true, false):
-			if filho != vida_label:
-				ammo_label = filho as Label
-				break
+			ammo_label = filho as Label
+			break
 
 	if stamina_bar == null:
 		for filho: Node in find_children("*", "ProgressBar", true, false):
 			stamina_bar = filho as ProgressBar
 			break
+
+	if barra_vida == null:
+		for filho: Node in find_children("*", "Sprite2D", true, false):
+			barra_vida = filho as Sprite2D
+			break
+
+func _salvar_escala_inicial_vida() -> void:
+	if barra_vida != null and not _escala_vida_salva:
+		_escala_inicial_vida = barra_vida.scale
+		_escala_vida_salva = true
 
 func _garantir_reticulo() -> void:
 	if reticulo != null:
@@ -150,8 +168,51 @@ func escurecer_morte() -> void:
 		.set_ease(Tween.EASE_OUT)
 
 func atualizar_vida(atual: int, maxima: int) -> void:
-	if vida_label != null:
-		vida_label.text = "%d / %d" % [atual, maxima]
+	if barra_vida == null:
+		_buscar_elementos_ui()
+		_salvar_escala_inicial_vida()
+
+	if barra_vida == null:
+		push_warning("HUD: Nenhum nó Sprite2D encontrado para a barra de vida.")
+		return
+
+	if sprites_vida.is_empty():
+		push_warning("HUD: Preencha o array 'Sprites Vida' no Inspector.")
+		return
+
+	var total_sprites: int = sprites_vida.size()
+	var indice: int = 0
+
+	if total_sprites == maxima + 1:
+		indice = clampi(atual, 0, total_sprites - 1)
+	elif atual <= 0:
+		indice = 0
+	else:
+		var proporcao: float = clampf(float(atual) / maxf(float(maxima), 1.0), 0.0, 1.0)
+		indice = clampi(roundi(proporcao * float(total_sprites - 1)), 0, total_sprites - 1)
+
+	if sprites_vida[indice] != null:
+		barra_vida.texture = sprites_vida[indice]
+
+	if _vida_anterior != -1 and atual < _vida_anterior:
+		_pulsar_barra_vida()
+
+	_vida_anterior = atual
+
+func _pulsar_barra_vida() -> void:
+	if barra_vida == null:
+		return
+
+	_salvar_escala_inicial_vida()
+
+	if _tween_vida != null and _tween_vida.is_running():
+		_tween_vida.kill()
+
+	barra_vida.scale = _escala_inicial_vida * 1.18
+	_tween_vida = create_tween()
+	_tween_vida.tween_property(barra_vida, "scale", _escala_inicial_vida, 0.16)\
+		.set_trans(Tween.TRANS_BACK)\
+		.set_ease(Tween.EASE_OUT)
 
 func atualizar_municao(atual: int, maxima: int) -> void:
 	if ammo_label == null:

@@ -17,7 +17,8 @@ csg_blockout/material_preset=0
 config/name="INKorporated"
 run/main_scene="uid://cmlrear1xfm77"
 config/features=PackedStringArray("4.8", "GL Compatibility")
-config/icon="res://icon.svg"
+boot_splash/image="uid://bsgp2glwoq23p"
+config/icon="uid://bsgp2glwoq23p"
 
 [display]
 

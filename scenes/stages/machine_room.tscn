@@ -1,0 +1,957 @@
+[gd_scene format=3 uid="uid://cb3a8bd5d20st"]
+
+[ext_resource type="PackedScene" uid="uid://cwu3wn8yv4vth" path="res://scenes/player/player.tscn" id="1_00ux5"]
+[ext_resource type="PackedScene" uid="uid://bxtainu3ugydv" path="res://scenes/Objects/impressora.tscn" id="1_7gjh4"]
+[ext_resource type="Shader" uid="uid://bcfpxei6xa0fn" path="res://scenes/stages/the_office.gdshader" id="2_2raia"]
+[ext_resource type="PackedScene" uid="uid://7a55jmmbnvcr" path="res://scenes/enemy/enemy.tscn" id="2_vefl6"]
+[ext_resource type="PackedScene" uid="uid://dmpu3keybnjma" path="res://scenes/entities/photo_target_test.tscn" id="3_kb7ne"]
+[ext_resource type="AudioStream" uid="uid://dhoc73tyy2hky" path="res://assets/world/fase2.mp3" id="3_vujxd"]
+[ext_resource type="Script" uid="uid://cd0prxkb31ptt" path="res://scripts/world/musica_fundo.gd" id="4_7gjh4"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7gjh4"]
+sky_top_color = Color(1, 1, 1, 1)
+sky_horizon_color = Color(1, 1, 1, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+energy_multiplier = 3.0
+
+[sub_resource type="Sky" id="Sky_8pmk0"]
+sky_material = SubResource("ProceduralSkyMaterial_7gjh4")
+
+[sub_resource type="Environment" id="Environment_vefl6"]
+background_mode = 1
+background_energy_multiplier = 0.0
+sky = SubResource("Sky_8pmk0")
+ambient_light_energy = 2.0
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0, 0, 0, 1)
+fog_density = 1.0
+fog_sky_affect = 0.0
+fog_depth_end = 30.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_00ux5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vefl6"]
+shader = ExtResource("2_2raia")
+shader_parameter/cor_clara = Color(0.95, 0.88, 0.72, 1)
+shader_parameter/cor_escura = Color(0.03, 0.02, 0.01, 1)
+shader_parameter/contraste = 1.45
+shader_parameter/niveis_posterizacao = 8.0
+shader_parameter/fps_filme = 12.0
+shader_parameter/intensidade_grao = 0.12
+shader_parameter/intensidade_riscos = 0.25
+shader_parameter/intensidade_flicker = 0.06
+shader_parameter/forca_vinheta = 1.6
+
+[node name="MachineRoom" type="Node3D" unique_id=380722638]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1011386626]
+environment = SubResource("Environment_vefl6")
+
+[node name="World" type="Node3D" parent="." unique_id=219090756]
+
+[node name="Estructures" type="Node3D" parent="World" unique_id=1057221516]
+
+[node name="Perimeter" type="Node3D" parent="World/Estructures" unique_id=933924795]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="World/Estructures/Perimeter" unique_id=1723676774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(150, 0.2, 150)
+material = SubResource("StandardMaterial3D_00ux5")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="World/Estructures/Perimeter" unique_id=1569859058]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.362306, 0)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(150, 0.2, 150)
+material = SubResource("StandardMaterial3D_00ux5")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="World/Estructures/Perimeter" unique_id=1192611450]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 74.829)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(150, 10, 0.2)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="World/Estructures/Perimeter" unique_id=80722562]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75, 5, 0)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(0.2, 10, 150)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="World/Estructures/Perimeter" unique_id=559892695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75, 5, 0)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(0.2, 10, 150)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="World/Estructures/Perimeter" unique_id=1113582231]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -75)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(150, 10, 0.2)
+
+[node name="Insides" type="Node3D" parent="World/Estructures" unique_id=1050670243]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=341938332]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 5, 60)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(0.2, 10, 30)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=568169200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 5, 60)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(0.2, 10, 30)
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1255584436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 5, 37.5)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(10.100586, 10, 0.2)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1181716721]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 5, 32.5)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(10.106934, 10, 0.2)
+
+[node name="CSGBox3D26" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1430752332]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 5, 10.084314)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(10.100586, 10, 0.2)
+
+[node name="CSGBox3D27" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1700823604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 5, 5.0843143)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(10.106934, 10, 0.2)
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=568687332]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.5, 5, 20)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(10.100586, 10, 0.2)
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1761718361]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.5, 5, 20)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(10.106934, 10, 0.2)
+
+[node name="CSGBox3D22" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1034773842]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9.992751, 5, 7.6506395)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(15, 10, 0.2)
+
+[node name="CSGBox3D23" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=867150991]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 9.8845625, 5, 12.479364)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(5, 10, 0.2)
+
+[node name="CSGBox3D25" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1084382951]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 9.8845625, 5, 2.7329588)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(5, 10, 0.2)
+
+[node name="CSGBox3D24" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=622219735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.055908203, 5, 0.23776722)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(20.04248, 10, 0.2)
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=662446115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.924159, 5, 37.5)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(10.100586, 10, 0.2)
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1590502648]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.924159, 5, 32.5)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(10.106934, 10, 0.2)
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=269666403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.388966, 5, 37.5)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(10.100586, 10, 0.2)
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=487155227]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.388966, 5, 32.5)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(10.106934, 10, 0.2)
+
+[node name="CSGBox3D94" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1042797913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.59515, 5, 7.0455647)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(10.96582, 10, 0.2)
+
+[node name="CSGBox3D95" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=2145233931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.575497, 5, 2.0455647)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(10.932861, 10, 0.2)
+
+[node name="CSGBox3D96" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=839852397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.59053, 5, -30.412903)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(10.7126465, 10, 0.2)
+
+[node name="CSGBox3D97" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1163993165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.56801, 5, -35.412907)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(10.67395, 10, 0.2)
+
+[node name="CSGBox3D98" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1251272342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.1163845, 5, -30.499199)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(10.7126465, 10, 0.2)
+
+[node name="CSGBox3D99" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1841644468]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.093863, 5, -35.4992)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(10.67395, 10, 0.2)
+
+[node name="CSGBox3D66" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=2117112402]
+transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, -29.912172, 5, 19.686054)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(10.504395, 10, 0.2)
+
+[node name="CSGBox3D67" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1647895484]
+transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, -25.754148, 5, 19.754229)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(10.655884, 10, 0.2)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1642460060]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.25, 5, 45)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(7.5, 10, 0.2)
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1026871521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.25, 5, 25)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(7.5, 10, 0.2)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=212238583]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.25, 5, 45)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(7.5, 10, 0.2)
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1207121054]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.25, 5, 25)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(7.5, 10, 0.2)
+
+[node name="CSGBox3D20" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=76483207]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.25, 5, 15.056345)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(7.5, 10, 0.2)
+
+[node name="CSGBox3D21" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=33164353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.25, 5, 15.056345)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(7.5, 10, 0.2)
+
+[node name="CSGBox3D63" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=402360459]
+transform = Transform3D(0.007228864, 0, -0.9999739, 0, 1, 0, 0.9999739, 0, 0.007228864, -30.644936, 5, -10.411842)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(10.100586, 10, 0.2)
+
+[node name="CSGBox3D68" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1063458392]
+transform = Transform3D(0.007228864, 0, -0.9999739, 0, 1, 0, 0.9999739, 0, 0.007228864, -25.645065, 5, -10.4479885)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(10.106934, 10, 0.2)
+
+[node name="CSGBox3D69" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=2102760690]
+transform = Transform3D(-0.007371013, 0, 0.9999728, 0, 1, 0, -0.9999728, 0, -0.007371013, -30.723253, 5, -20.506578)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(10.1467285, 10, 0.2)
+
+[node name="CSGBox3D74" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=818642042]
+transform = Transform3D(-0.007371013, 0, 0.9999728, 0, 1, 0, -0.9999728, 0, -0.007371013, -25.72532, 5, -20.527205)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(10.106934, 10, 0.2)
+
+[node name="CSGBox3D70" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=2092294130]
+transform = Transform3D(-0.007371013, 0, 0.9999728, 0, 1, 0, -0.9999728, 0, -0.007371013, -38.3077, 5, -27.90693)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(5.197693, 10, 0.2)
+
+[node name="CSGBox3D77" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1682709681]
+transform = Transform3D(-0.007371013, 0, 0.9999728, 0, 1, 0, -0.9999728, 0, -0.007371013, -38.321888, 5, -37.845387)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(5, 10, 0.2)
+
+[node name="CSGBox3D71" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=845650496]
+transform = Transform3D(-0.007371013, 0, 0.9999728, 0, 1, 0, -0.9999728, 0, -0.007371013, -18.394604, 5, -28.138195)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(5, 10, 0.2)
+
+[node name="CSGBox3D100" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1295374895]
+transform = Transform3D(-0.007371013, 0, 0.9999728, 0, 1, 0, -0.9999728, 0, -0.007371013, -7.840943, 5, -28.095509)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(5, 10, 0.2)
+
+[node name="CSGBox3D101" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=2089923475]
+transform = Transform3D(-0.007371013, 0, 0.9999728, 0, 1, 0, -0.9999728, 0, -0.007371013, -7.840943, 5, -37.903217)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(5, 10, 0.2)
+
+[node name="CSGBox3D72" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1772234278]
+transform = Transform3D(-0.007371013, 0, 0.9999728, 0, 1, 0, -0.9999728, 0, -0.007371013, -18.466446, 5, -37.884327)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(5, 10, 0.2)
+
+[node name="CSGBox3D73" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=556631212]
+transform = Transform3D(0.9999728, 0, 0.007370947, 0, 1, 0, -0.007370947, 0, 0.9999728, -28.42504, 5, -40.30619)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(20.04248, 10, 0.2)
+
+[node name="CSGBox3D102" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=699728257]
+transform = Transform3D(0.9999728, 0, 0.007370947, 0, 1, 0, -0.007370947, 0, 0.9999728, 1.4119081, 5, -40.349136)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(18.70932, 10, 0.2)
+
+[node name="CSGBox3D105" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1491965326]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10.675878, 5, -33.01213)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(14.9730835, 10, 0.2)
+
+[node name="CSGBox3D75" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=542141390]
+transform = Transform3D(0.9999728, 0, 0.007370947, 0, 1, 0, -0.007370947, 0, 0.9999728, -22.061586, 5, -25.534115)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(7.6030273, 10, 0.2)
+
+[node name="CSGBox3D103" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=339890099]
+transform = Transform3D(0.9999728, 0, 0.007370947, 0, 1, 0, -0.007370947, 0, 0.9999728, -4.1267643, 5, -25.534115)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(7.6030273, 10, 0.2)
+
+[node name="CSGBox3D76" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=785445883]
+transform = Transform3D(0.9999728, 0, 0.007370947, 0, 1, 0, -0.007370947, 0, 0.9999728, -34.50973, 5, -25.442354)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(7.5, 10, 0.2)
+
+[node name="CSGBox3D104" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1915428800]
+transform = Transform3D(0.9999728, 0, 0.007370947, 0, 1, 0, -0.007370947, 0, 0.9999728, 7.633894, 5, -25.591673)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(6.275635, 10, 0.2)
+
+[node name="CSGBox3D28" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1627317445]
+transform = Transform3D(-1.0000002, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1.0000002, 24.994762, 5, 5.068404)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(10.100586, 10, 0.2)
+
+[node name="CSGBox3D29" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1062525263]
+transform = Transform3D(-1.0000002, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1.0000002, 25.001562, 5, 10.068398)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(10.106934, 10, 0.2)
+
+[node name="CSGBox3D42" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1756029916]
+transform = Transform3D(-1.0000002, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1.0000002, 26.513073, 5, 32.49724)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(13.137207, 10, 0.2)
+
+[node name="CSGBox3D43" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1479026361]
+transform = Transform3D(-1.0000002, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1.0000002, 26.602942, 5, 37.50662)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(13.309692, 10, 0.2)
+
+[node name="CSGBox3D44" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1352171888]
+transform = Transform3D(-4.37114e-08, 0, 1.0000002, 0, 1, 0, -1.0000002, 0, -4.37114e-08, 42.58129, 5, 19.957203)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(10.379028, 10, 0.2)
+
+[node name="CSGBox3D45" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1897781981]
+transform = Transform3D(-4.37114e-08, 0, 1.0000002, 0, 1, 0, -1.0000002, 0, -4.37114e-08, 37.74152, 5, 20.009846)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(10.457657, 10, 0.2)
+
+[node name="CSGBox3D30" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1969216240]
+transform = Transform3D(0.0013594967, 0, -0.9999993, 0, 1, 0, 0.9999993, 0, 0.0013594967, 49.990803, 5, 7.4680996)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(15, 10, 0.2)
+
+[node name="CSGBox3D31" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=2107877064]
+transform = Transform3D(0.0013594967, 0, -0.9999993, 0, 1, 0, 0.9999993, 0, 0.0013594967, 30.106937, 5, 2.6664016)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(5, 10, 0.2)
+
+[node name="CSGBox3D32" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=994907300]
+transform = Transform3D(0.0013594967, 0, -0.9999993, 0, 1, 0, 0.9999993, 0, 0.0013594967, 30.120193, 5, 12.474972)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(5, 10, 0.2)
+
+[node name="CSGBox3D33" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=738621080]
+transform = Transform3D(-0.9999993, 0, -0.0013595079, 0, 1, 0, 0.0013595079, 0, -0.9999993, 40.064, 5, 0.06544387)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(20.04248, 10, 0.2)
+
+[node name="CSGBox3D34" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=245342025]
+transform = Transform3D(-0.9999993, 0, -0.0013595079, 0, 1, 0, 0.0013595079, 0, -0.9999993, 33.876553, 5, 14.88135)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(7.7770996, 10, 0.2)
+
+[node name="CSGBox3D35" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1378069729]
+transform = Transform3D(-0.9999993, 0, -0.0013595079, 0, 1, 0, 0.0013595079, 0, -0.9999993, 46.237988, 5, 14.864546)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(7.5, 10, 0.2)
+
+[node name="CSGBox3D78" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1264245191]
+transform = Transform3D(0.008250815, 0, 0.99996597, 0, 1, 0, -0.99996597, 0, 0.008250815, -53.8183, 5, -9.853645)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(10.100586, 10, 0.2)
+
+[node name="CSGBox3D79" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=305257397]
+transform = Transform3D(0.008250815, 0, 0.99996597, 0, 1, 0, -0.99996597, 0, 0.008250815, -58.818127, 5, -9.894899)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(10.106934, 10, 0.2)
+
+[node name="CSGBox3D80" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=277048443]
+transform = Transform3D(-0.99996597, 0, 0.008250771, 0, 1, 0, -0.008250771, 0, -0.99996597, -56.4581, 5, 15.118177)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(15, 10, 0.2)
+
+[node name="CSGBox3D81" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1769399243]
+transform = Transform3D(-0.99996597, 0, 0.008250771, 0, 1, 0, -0.008250771, 0, -0.99996597, -51.465538, 5, -4.718621)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(5, 10, 0.2)
+
+[node name="CSGBox3D82" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1482970367]
+transform = Transform3D(-0.99996597, 0, 0.008250771, 0, 1, 0, -0.008250771, 0, -0.99996597, -61.211613, 5, -4.7990375)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(5, 10, 0.2)
+
+[node name="CSGBox3D83" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1868794037]
+transform = Transform3D(0.008250815, 0, 0.99996597, 0, 1, 0, -0.99996597, 0, 0.008250815, -63.788734, 5, 5.1205096)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(20.04248, 10, 0.2)
+
+[node name="CSGBox3D84" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=811634699]
+transform = Transform3D(0.008250815, 0, 0.99996597, 0, 1, 0, -0.99996597, 0, 0.008250815, -48.91643, 5, -1.3295116)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(6.966797, 10, 0.2)
+
+[node name="CSGBox3D85" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1134306442]
+transform = Transform3D(0.008250815, 0, 0.99996597, 0, 1, 0, -0.99996597, 0, 0.008250815, -49.01892, 5, 11.091879)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(8.189575, 10, 0.2)
+
+[node name="CSGBox3D86" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=220918889]
+transform = Transform3D(-0.008250729, 0, -0.9999662, 0, 1, 0, 0.9999662, 0, -0.008250729, -58.751575, 5, -19.889452)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(10.100586, 10, 0.2)
+
+[node name="CSGBox3D87" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1854951911]
+transform = Transform3D(-0.008250729, 0, -0.9999662, 0, 1, 0, 0.9999662, 0, -0.008250729, -53.75169, 5, -19.855001)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(10.106934, 10, 0.2)
+
+[node name="CSGBox3D88" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=2002648770]
+transform = Transform3D(0.9999764, 0, -0.0068913577, 0, 1, 0, 0.0068913577, 0, 0.9999764, -56.14572, 5, -44.86484)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(15, 10, 0.2)
+
+[node name="CSGBox3D89" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1655597780]
+transform = Transform3D(0.9999764, 0, -0.0068913577, 0, 1, 0, 0.0068913577, 0, 0.9999764, -61.111313, 5, -25.021273)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(5, 10, 0.2)
+
+[node name="CSGBox3D90" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1336537584]
+transform = Transform3D(0.9999764, 0, -0.0068913577, 0, 1, 0, 0.0068913577, 0, 0.9999764, -51.302967, 5, -24.9536)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(5, 10, 0.2)
+
+[node name="CSGBox3D91" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=411919821]
+transform = Transform3D(-0.0068913465, 0, -0.9999764, 0, 1, 0, 0.9999764, 0, -0.0068913465, -63.630028, 5, -34.999454)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(20.04248, 10, 0.2)
+
+[node name="CSGBox3D92" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=684223901]
+transform = Transform3D(-0.0068913465, 0, -0.9999764, 0, 1, 0, 0.9999764, 0, -0.0068913465, -48.873444, 5, -27.5636)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(5.524292, 10, 0.2)
+
+[node name="CSGBox3D93" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=362408444]
+transform = Transform3D(-0.0068913465, 0, -0.9999764, 0, 1, 0, 0.9999764, 0, -0.0068913465, -48.787296, 5, -40.06336)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(9.475586, 10, 0.2)
+
+[node name="CSGBox3D36" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1516425245]
+transform = Transform3D(-0.9998284, 0, -0.018530492, 0, 1, 0, 0.018530492, 0, -0.9998284, 40.67782, 5, 44.962616)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(15, 10, 0.2)
+
+[node name="CSGBox3D37" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1379407967]
+transform = Transform3D(-0.9998284, 0, -0.018530492, 0, 1, 0, 0.018530492, 0, -0.9998284, 45.13738, 5, 24.999233)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(5, 10, 0.2)
+
+[node name="CSGBox3D38" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1029480047]
+transform = Transform3D(-0.9998284, 0, -0.018530492, 0, 1, 0, 0.018530492, 0, -0.9998284, 35.330482, 5, 25.180912)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(5, 10, 0.2)
+
+[node name="CSGBox3D39" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=2064170173]
+transform = Transform3D(-0.018530503, 0, 0.9998284, 0, 1, 0, -0.9998284, 0, -0.018530503, 47.908928, 5, 34.910164)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(20.04248, 10, 0.2)
+
+[node name="CSGBox3D40" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1345282693]
+transform = Transform3D(-0.018530503, 0, 0.9998284, 0, 1, 0, -0.9998284, 0, -0.018530503, 32.986393, 5, 28.83951)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(7.5, 10, 0.2)
+
+[node name="CSGBox3D41" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1956127665]
+transform = Transform3D(-0.018530503, 0, 0.9998284, 0, 1, 0, -0.9998284, 0, -0.018530503, 33.21802, 5, 41.33736)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(7.5, 10, 0.2)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=835108434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 5, 41.25)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(0.2, 10, 7.5)
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=639649867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 5, 28.75)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(0.2, 10, 7.5)
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1217706324]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 5, 28.75)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(0.2, 10, 7.5)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1419901954]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 5, 41.25)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(0.2, 10, 7.5)
+
+[node name="CSGBox3D58" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1668869385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.970654, 5, 14.535705)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(7.5, 10, 0.2)
+
+[node name="CSGBox3D59" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1861517583]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.96455, 5, -5.4642954)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(7.487793, 10, 0.2)
+
+[node name="CSGBox3D60" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1479817951]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.021008, 5, 14.535705)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(8.399292, 10, 0.2)
+
+[node name="CSGBox3D61" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=16264747]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.42451, 5, -5.4642954)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(7.592285, 10, 0.2)
+
+[node name="CSGBox3D62" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1874287760]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.220654, 5, 4.485778)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(0.2, 10, 20.099854)
+
+[node name="CSGBox3D64" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=130375741]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.220654, 5, -1.7142954)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(0.2, 10, 7.5)
+
+[node name="CSGBox3D65" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=928082365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.220654, 5, 10.785705)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(0.2, 10, 7.5)
+
+[node name="CSGBox3D18" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=335510356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.887499, 5, 28.75)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(0.2, 10, 7.5)
+
+[node name="CSGBox3D49" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=888886541]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.43088, 5, 28.75)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(0.2, 10, 7.5)
+
+[node name="CSGBox3D46" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1881980302]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -22.833319, 5, 25.009157)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(0.2, 10, 6.0463867)
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=796934145]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -32.65714, 5, 25.009157)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(0.2, 10, 5.727051)
+
+[node name="CSGBox3D47" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1145679267]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -27.667074, 4.9980245, 45.04263)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(0.2, 10, 15.730957)
+
+[node name="CSGBox3D55" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=828318777]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -50.251736, 4.9980245, 45.04263)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(0.2, 10, 10)
+
+[node name="CSGBox3D57" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=516862786]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -50.251736, 4.9980245, 25.156862)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(0.2, 10, 10)
+
+[node name="CSGBox3D56" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=855007679]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55.346565, 4.9980245, 35.10597)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(0.2, 10, 20.085358)
+
+[node name="CSGBox3D19" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=726996369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.887499, 5, 41.25)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(0.2, 10, 7.5)
+
+[node name="CSGBox3D48" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=573834327]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.443943, 5, 41.25)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(0.2, 10, 7.5)
+
+[node name="CSGBox3D53" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1337722145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.330177, 5, 41.25)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(0.2, 10, 7.5)
+
+[node name="CSGBox3D54" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=1881664483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.330177, 5, 28.82076)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(0.2, 10, 7.5)
+
+[node name="CSGBox3D106" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=275735588]
+transform = Transform3D(-0.002286772, 0, 0.9999974, 0, 1, 0, -0.9999974, 0, -0.002286772, 4.571906, 5, -20.598286)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(10.100586, 10, 0.2)
+
+[node name="CSGBox3D107" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=223056999]
+transform = Transform3D(-0.002286772, 0, 0.9999974, 0, 1, 0, -0.9999974, 0, -0.002286772, -0.42808056, 5, -20.586853)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(10.106934, 10, 0.2)
+
+[node name="CSGBox3D109" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=714077311]
+transform = Transform3D(-0.9999974, 0, -0.0022868158, 0, 1, 0, 0.0022868158, 0, -0.9999974, 12.137069, 4.9980245, -10.752791)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(0.2, 10, 10)
+
+[node name="CSGBox3D110" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=627120746]
+transform = Transform3D(-0.9999974, 0, -0.0022868158, 0, 1, 0, 0.0022868158, 0, -0.9999974, -7.7486463, 4.9980245, -10.707316)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(0.2, 10, 10)
+
+[node name="CSGBox3D111" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=811594477]
+transform = Transform3D(-0.002286772, 0, 0.9999974, 0, 1, 0, -0.9999974, 0, -0.002286772, 2.2120852, 4.9980245, -5.635252)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(0.2, 10, 20.085358)
+
+[node name="CSGBox3D113" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=461575117]
+transform = Transform3D(-0.002286772, 0, 0.9999974, 0, 1, 0, -0.9999974, 0, -0.002286772, 8.333196, 5, -15.665664)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(0.2, 10, 7.5)
+
+[node name="CSGBox3D114" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=478322569]
+transform = Transform3D(-0.002286772, 0, 0.9999974, 0, 1, 0, -0.9999974, 0, -0.002286772, -4.0960116, 5, -15.63724)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(0.2, 10, 7.5)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="World/Estructures/Insides" unique_id=796859313]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -75)
+use_collision = true
+collision_layer = 2
+collision_mask = 3
+size = Vector3(150, 10, 0.2)
+
+[node name="Objects" type="Node3D" parent="World" unique_id=198475808]
+
+[node name="Impressora" parent="World/Objects" unique_id=1293666625 instance=ExtResource("1_7gjh4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5994065, 1.5598202, -7.4235716)
+
+[node name="Enemies" type="Node3D" parent="World" unique_id=1913444697]
+
+[node name="enemy" parent="World/Enemies" unique_id=710855031 instance=ExtResource("2_vefl6")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -3.477563, 2.9427366, 36.651417)
+
+[node name="enemy2" parent="World/Enemies" unique_id=390251542 instance=ExtResource("2_vefl6")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 5.4505234, 2.9427366, 30.426952)
+
+[node name="enemy3" parent="World/Enemies" unique_id=195277534 instance=ExtResource("2_vefl6")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 40.25113, 2.9427366, 35.18462)
+
+[node name="enemy4" parent="World/Enemies" unique_id=1962861639 instance=ExtResource("2_vefl6")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 40.25113, 2.9427366, 6.6201077)
+
+[node name="enemy6" parent="World/Enemies" unique_id=1280287286 instance=ExtResource("2_vefl6")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -27.944214, 2.9427366, 35.097378)
+
+[node name="enemy8" parent="World/Enemies" unique_id=1179238458 instance=ExtResource("2_vefl6")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -27.944214, 2.9427366, 7.210251)
+
+[node name="enemy9" parent="World/Enemies" unique_id=547839014 instance=ExtResource("2_vefl6")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -55.32788, 2.9427366, 7.210251)
+
+[node name="enemy10" parent="World/Enemies" unique_id=1425813547 instance=ExtResource("2_vefl6")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -55.32788, 2.9427366, -34.3844)
+
+[node name="enemy11" parent="World/Enemies" unique_id=1399878600 instance=ExtResource("2_vefl6")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 2.2484555, 2.9427366, -34.3844)
+
+[node name="enemy7" parent="World/Enemies" unique_id=830031647 instance=ExtResource("2_vefl6")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -49.338486, 2.9427366, 35.097378)
+
+[node name="enemy5" parent="World/Enemies" unique_id=1711607802 instance=ExtResource("2_vefl6")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 1.8434105, 2.9427366, 6.6201077)
+
+[node name="PhotoTargetTest" parent="World/Enemies" unique_id=1848643112 instance=ExtResource("3_kb7ne")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6169777, 7.9002805)
+
+[node name="PhotoTargetTest2" parent="World/Enemies" unique_id=326324506 instance=ExtResource("3_kb7ne")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2728376, 0.6169777, 28.668085)
+
+[node name="PhotoTargetTest3" parent="World/Enemies" unique_id=129246645 instance=ExtResource("3_kb7ne")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.39388, 0.821259, 0)
+
+[node name="Player" parent="." unique_id=67556360 instance=ExtResource("1_00ux5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7202168, 67.91304)
+
+[node name="FiltroTerror" type="CanvasLayer" parent="." unique_id=1312827203]
+
+[node name="ColorRect" type="ColorRect" parent="FiltroTerror" unique_id=2110367130]
+material = SubResource("ShaderMaterial_vefl6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MusicaFundo" type="AudioStreamPlayer" parent="." unique_id=2106556212]
+stream = ExtResource("3_vujxd")
+volume_db = -16.0
+pitch_scale = 0.65
+autoplay = true
+bus = &"Musica"
+parameters/looping = true
+script = ExtResource("4_7gjh4")

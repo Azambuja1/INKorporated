@@ -8,10 +8,10 @@
 [ext_resource type="AudioStream" uid="uid://dhoc73tyy2hky" path="res://assets/world/fase2.mp3" id="6_vqq4x"]
 [ext_resource type="Script" uid="uid://cd0prxkb31ptt" path="res://scripts/world/musica_fundo.gd" id="7_mxpuq"]
 [ext_resource type="PackedScene" uid="uid://c7ga0yuwj1gk3" path="res://scenes/player/ammo_pickup.tscn" id="8_g52yc"]
+[ext_resource type="PackedScene" uid="uid://depppv826ttqu" path="res://scenes/stages/ink_teleport.tscn" id="9_8pmk0"]
 [ext_resource type="PackedScene" uid="uid://dmpu3keybnjma" path="res://scenes/entities/photo_target_test.tscn" id="9_uvm62"]
 [ext_resource type="Texture2D" uid="uid://bsgp2glwoq23p" path="res://assets/decor/cachorro_morto.png" id="10_cao"]
 [ext_resource type="Texture2D" uid="uid://duvoe8drgmfbx" path="res://assets/decor/corpo_terno.png" id="11_corpo"]
-[ext_resource type="PackedScene" uid="uid://bxtainu3ugydv" path="res://scenes/Objects/impressora.tscn" id="12_impressora"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8h471"]
 sky_top_color = Color(1, 1, 1, 1)
@@ -1191,8 +1191,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8128934, 0.20138526, 70.78
 [node name="AmmoPickup" parent="World" unique_id=1115000414 instance=ExtResource("8_g52yc")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 34.528, 1.1693294, 0)
 
-[node name="Impressora" parent="World" unique_id=1293666625 instance=ExtResource("12_impressora")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.13722, 1.3821099, 16.2569)
+[node name="InkTeleport" parent="World" unique_id=1747583655 instance=ExtResource("9_8pmk0")]
+transform = Transform3D(0.65213424, 0, 0.7581035, 0, 1, 0, -0.7581035, 0, 0.65213424, 38.5413, 1.4192421, 16.74858)
+proxima_fase = "uid://cb3a8bd5d20st"
+grupo_jogador = "Player"
 
 [node name="FiltroTerror" type="CanvasLayer" parent="." unique_id=1482454922]
 

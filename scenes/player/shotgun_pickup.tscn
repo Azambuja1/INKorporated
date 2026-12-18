@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://ddk00cow1gghf"]
+
+[ext_resource type="Script" uid="uid://dynepghf0uq6h" path="res://scripts/items/shotgun_pickup.gd" id="1_pickup"]
+[ext_resource type="AudioStream" uid="uid://b8sbc4y6qvx7j" path="res://assets/gun/arma-cargar.mp3" id="2_som"]
+[ext_resource type="Texture2D" uid="uid://m6chejcek5fh" path="res://assets/gun/shotgun/shotgun_pickup.png" id="2_xuhoh"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pickup"]
+size = Vector3(1.5, 1.6, 1.5)
+
+[node name="ShotgunPickup" type="Area3D" unique_id=1130548217]
+collision_layer = 8
+script = ExtResource("1_pickup")
+textura_item = ExtResource("2_xuhoh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=999610705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("BoxShape3D_pickup")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1640127743]
+transform = Transform3D(1, 0, 0, 0, 7.54979e-08, 1, 0, -1, 7.54979e-08, 0, 0.04, 0)
+alpha_cut = 1
+texture_filter = 0
+
+[node name="SomColeta" type="AudioStreamPlayer" parent="." unique_id=1486470868]
+stream = ExtResource("2_som")
+volume_db = -6.0
+bus = &"Realismo"

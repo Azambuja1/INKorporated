@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://t4b7dvshdqe7"]
+
+[ext_resource type="PackedScene" uid="uid://bamoy8oavd7kf" path="res://scenes/player/pistol.tscn" id="1_pistol"]
+[ext_resource type="Script" uid="uid://dksbs0wye6fgk" path="res://scripts/player/shotgun.gd" id="2_shotgun"]
+[ext_resource type="Texture2D" uid="uid://m1xpqesp7nhg" path="res://assets/gun/shotgun/shotgun1.png" id="3_quwty"]
+[ext_resource type="PackedScene" uid="uid://bjbiumhp2jh0u" path="res://scenes/player/mancha_tinta.tscn" id="3_tinta"]
+[ext_resource type="Texture2D" uid="uid://ceneakue1abjj" path="res://assets/gun/shotgun/shotgun2.png" id="4_mkdel"]
+[ext_resource type="Texture2D" uid="uid://cpeqbjo535dj7" path="res://assets/gun/shotgun/shotgun3.png" id="5_4e6ch"]
+
+[node name="Shotgun" unique_id=534234826 instance=ExtResource("1_pistol")]
+script = ExtResource("2_shotgun")
+quantidade_gotas = 7
+dispersao = 7.0
+quadros_tiro = Array[Texture2D]([ExtResource("3_quwty"), ExtResource("4_mkdel"), ExtResource("5_4e6ch"), ExtResource("4_mkdel")])
+sprite_repouso = ExtResource("3_quwty")
+tempo_disparo = 0.8
+altura_visual = 0.9
+ajuste_visual = Vector2(0, 0)
+capacidade_pente = 5
+municao_reserva_maxima = 20
+tempo_recarga = 1.2
+forca_tiro = 24.0
+alcance_tiro = 16.0
+cena_marca_tinta = ExtResource("3_tinta")

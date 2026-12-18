@@ -27,7 +27,7 @@ const PHOTO_MARGIN: float = 8.0
 
 @onready var player: CharacterBody3D = get_parent() as CharacterBody3D
 @onready var camera_3d: Camera3D = player.get_node("Head/Camera3D") as Camera3D
-@onready var pistol: Node = player.get_node_or_null("Head/Camera3D/Pistol")
+#@onready var pistol: Node = player.get_node_or_null("Head/Camera3D/Pistol")
 
 var original_fov: float = 75.0
 var camera_open: bool = false
@@ -200,8 +200,11 @@ func _on_close_finished() -> void:
 
 
 func _set_pistol_camera_mode(active: bool) -> void:
-	if is_instance_valid(pistol) and pistol.has_method("set_camera_mode"):
-		pistol.call("set_camera_mode", active)
+
+	for arma: Node in camera_3d.get_children():
+
+		if arma.has_method("set_camera_mode"):
+			arma.call("set_camera_mode", active)
 
 
 func _kill_transition() -> void:

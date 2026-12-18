@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dmpu3keybnjma" path="res://scenes/entities/photo_target_test.tscn" id="3_kb7ne"]
 [ext_resource type="AudioStream" uid="uid://dhoc73tyy2hky" path="res://assets/world/fase2.mp3" id="3_vujxd"]
 [ext_resource type="Script" uid="uid://cd0prxkb31ptt" path="res://scripts/world/musica_fundo.gd" id="4_7gjh4"]
+[ext_resource type="PackedScene" uid="uid://ddk00cow1gghf" path="res://scenes/player/shotgun_pickup.tscn" id="8_shotgun"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7gjh4"]
 sky_top_color = Color(1, 1, 1, 1)
@@ -955,3 +956,6 @@ autoplay = true
 bus = &"Musica"
 parameters/looping = true
 script = ExtResource("4_7gjh4")
+
+[node name="ShotgunPickup" parent="." unique_id=62240956 instance=ExtResource("8_shotgun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, 63.9)
